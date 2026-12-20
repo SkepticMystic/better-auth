@@ -8,6 +8,7 @@ import { BetterAuthError } from "../../error";
 import type { BetterAuthOptions } from "../../types";
 import { safeJSONParse } from "../../utils/json";
 import { getAuthTables } from "../get-tables";
+import type { DBFieldAttribute } from "../type";
 import { createAtomicFallbacks } from "./atomic-fallback";
 import { initGetDefaultFieldName } from "./get-default-field-name";
 import { initGetDefaultModelName } from "./get-default-model-name";
@@ -306,6 +307,19 @@ export const createAdapterFactory =
 			return transformedData;
 		};
 
+		// `transformOutput` runs for every row and field, so resolve the output
+		// key mapping (first mapping per target, as a lookup by value finds) and
+		// the id attributes once.
+		const mapKeysTransformOutput = config.mapKeysTransformOutput ?? {};
+		const outputSourceKeys = new Map<string, string>();
+		for (const [source, target] of Object.entries(mapKeysTransformOutput)) {
+			if (!outputSourceKeys.has(target)) outputSourceKeys.set(target, source);
+		}
+		const outputIdKey = outputSourceKeys.get("id") ?? "id";
+		const outputIdField: DBFieldAttribute = {
+			type: useNumberId ? "number" : "string",
+		};
+
 		const transformOutput = async (
 			data: Record<string, any> | null,
 			inputModel: string,
@@ -319,16 +333,10 @@ export const createAdapterFactory =
 			) => {
 				if (!data) return null;
 				const modelKey = getDefaultModelName(inputModel);
-				const newMappedKeys = config.mapKeysTransformOutput ?? {};
+				const newMappedKeys = mapKeysTransformOutput;
 				const transformedData: Record<string, any> = {};
 				const tableSchema = schema[modelKey]!.fields;
-				const idKey = Object.entries(newMappedKeys).find(
-					([_, v]) => v === "id",
-				)?.[0];
-				const useNumberId = options.advanced?.database?.generateId === "serial";
-				tableSchema[idKey ?? "id"] = {
-					type: useNumberId ? "number" : "string",
-				};
+				tableSchema[outputIdKey] = outputIdField;
 				for (const key in tableSchema) {
 					const newFieldName: string = newMappedKeys[key] || key;
 					if (
@@ -344,11 +352,7 @@ export const createAdapterFactory =
 
 						// If the field is mapped, we'll use the mapped key. Otherwise, we'll use the original key.
 						let newValue =
-							data[
-								Object.entries(newMappedKeys).find(
-									([_, v]) => v === originalKey,
-								)?.[0] || originalKey
-							];
+							data[outputSourceKeys.get(originalKey) || originalKey];
 
 						if (field.transform?.output) {
 							newValue = await field.transform.output(newValue);

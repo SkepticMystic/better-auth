@@ -1,0 +1,22 @@
+import:better-auth                       import             alloc   93802 KiB  modules  624  src   2641 KiB
+import:better-auth/minimal               import             alloc   71914 KiB  modules  346  src   1901 KiB
+import:better-auth/plugins               import             alloc  100912 KiB  modules  472  src   2575 KiB
+import:better-auth/plugins/organization  import             alloc   77943 KiB  modules  367  src   2103 KiB
+import:better-auth/plugins/admin         import             alloc   54949 KiB  modules  250  src   1364 KiB
+import:@better-auth/api-key              import             alloc   76271 KiB  modules  381  src   2014 KiB
+import:@better-auth/oauth-provider       import             alloc  109226 KiB  modules  479  src   2991 KiB
+import:@better-auth/sso                  import             alloc  105592 KiB  modules  464  src   4008 KiB
+import:@better-auth/stripe               import             alloc   77101 KiB  modules  346  src   1953 KiB
+import:better-auth/svelte-kit            import             alloc   35150 KiB  modules  123  src    927 KiB
+import:better-auth/next-js               import             alloc   38504 KiB  modules  135  src    974 KiB
+import:better-auth/node                  import             alloc    6632 KiB  modules    4  src     14 KiB
+init:minimal                             imports            alloc   96184 KiB  modules  626  src   2656 KiB
+init:minimal                             betterAuth()       alloc     943 KiB  modules    0  src      0 KiB
+init:minimal                             first getSession   alloc   15091 KiB  modules   44  src     71 KiB
+init:minimal                             first handler      alloc    4242 KiB  modules    0  src      0 KiB
+init:minimal                             second handler     alloc    3019 KiB  modules    0  src      0 KiB
+init:large                               imports            alloc  156899 KiB  modules 1046  src   4342 KiB
+init:large                               betterAuth()       alloc    3298 KiB  modules    0  src      0 KiB
+init:large                               first getSession   alloc   11213 KiB  modules   44  src     71 KiB
+init:large                               first handler      alloc    4475 KiB  modules    0  src      0 KiB
+init:large                               second handler     alloc    2884 KiB  modules    0  src      0 KiB

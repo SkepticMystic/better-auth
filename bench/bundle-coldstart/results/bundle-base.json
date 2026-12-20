@@ -1,0 +1,292 @@
+{
+  "core": {
+    "esbuild": {
+      "min": 31680,
+      "gzip": 11859,
+      "br": 10603
+    },
+    "rolldown": {
+      "min": 30616,
+      "gzip": 11326,
+      "br": 10102
+    },
+    "modules": 25,
+    "serverish": [["better-call/dist/error.mjs", 2193]],
+    "top": [
+      ["@better-fetch/fetch/dist/index.js", 11801],
+      ["@ws/better-auth/dist/client/session-atom.mjs", 2306],
+      ["@ws/better-auth/dist/client/config.mjs", 2195],
+      ["better-call/dist/error.mjs", 2193],
+      ["@ws/better-auth/dist/client/session-refresh.mjs", 1935],
+      ["@ws/better-auth/dist/utils/url.mjs", 1783],
+      ["@ws/better-auth/dist/client/parser.mjs", 1394],
+      ["@ws/core/dist/env/env-impl.mjs", 953],
+      ["nanostores/lifecycle/index.js", 921],
+      ["@ws/better-auth/dist/client/proxy.mjs", 861],
+      ["defu/dist/defu.mjs", 823],
+      ["@ws/better-auth/dist/client/online-manager.mjs", 796],
+      ["@ws/better-auth/dist/client/broadcast-channel.mjs", 757],
+      ["nanostores/atom/index.js", 563],
+      ["@ws/better-auth/dist/client/focus-manager.mjs", 555],
+      ["@ws/better-auth/dist/client/equality.mjs", 522],
+      ["@ws/better-auth/dist/client/vanilla.mjs", 260],
+      ["@ws/core/dist/utils/string.mjs", 257],
+      ["@ws/better-auth/dist/client/fetch-plugins.mjs", 207],
+      ["@ws/core/dist/utils/url.mjs", 127],
+      ["@ws/better-auth/dist/utils/is-atom.mjs", 121],
+      ["@ws/better-auth/dist/client/query-atom.mjs", 118],
+      ["@ws/core/dist/error/index.mjs", 113],
+      ["@ws/core/dist/env/runtime.mjs", 57],
+      ["entries/core.js", 45]
+    ]
+  },
+  "helper-only": {
+    "esbuild": {
+      "min": 1725,
+      "gzip": 868,
+      "br": 695
+    },
+    "rolldown": {
+      "min": 1702,
+      "gzip": 854,
+      "br": 681
+    },
+    "modules": 7,
+    "serverish": [],
+    "top": [
+      ["@ws/better-auth/dist/plugins/two-factor/client.mjs", 753],
+      ["@ws/better-auth/dist/plugins/two-factor/error-code.mjs", 688],
+      ["@ws/core/dist/utils/url.mjs", 124],
+      ["@ws/core/dist/utils/error-codes.mjs", 111],
+      ["@ws/better-auth/dist/package.mjs", 15],
+      ["entries/helper-only.js", 10],
+      ["@ws/better-auth/dist/version.mjs", 8]
+    ]
+  },
+  "plugins-ns": {
+    "esbuild": {
+      "min": 36204,
+      "gzip": 12451,
+      "br": 10875
+    },
+    "rolldown": {
+      "min": 35243,
+      "gzip": 11955,
+      "br": 10418
+    },
+    "modules": 54,
+    "serverish": [["better-call/dist/error.mjs", 2193]],
+    "top": [
+      ["@ws/better-auth/dist/plugins/organization/error-codes.mjs", 5001],
+      ["@ws/better-auth/dist/plugins/oauth-popup/client.mjs", 3508],
+      ["@ws/better-auth/dist/plugins/one-tap/client.mjs", 3236],
+      ["better-call/dist/error.mjs", 2193],
+      ["@ws/better-auth/dist/plugins/admin/error-codes.mjs", 1812],
+      ["@ws/better-auth/dist/utils/url.mjs", 1783],
+      ["@ws/better-auth/dist/plugins/organization/client.mjs", 1703],
+      ["@ws/better-auth/dist/client/query.mjs", 1593],
+      ["@ws/better-auth/dist/plugins/access/access.mjs", 1010],
+      ["@ws/core/dist/env/env-impl.mjs", 953],
+      ["nanostores/lifecycle/index.js", 924],
+      ["@ws/better-auth/dist/client/plugins/index.mjs", 910],
+      ["defu/dist/defu.mjs", 823],
+      ["@ws/better-auth/dist/plugins/two-factor/client.mjs", 754],
+      ["@ws/better-auth/dist/cookies/cookie-utils.mjs", 731],
+      ["@ws/better-auth/dist/plugins/phone-number/error-codes.mjs", 708],
+      ["@ws/better-auth/dist/plugins/two-factor/error-code.mjs", 688],
+      ["@ws/better-auth/dist/plugins/organization/access/statement.mjs", 672],
+      ["nanostores/atom/index.js", 563],
+      ["@ws/better-auth/dist/plugins/anonymous/error-codes.mjs", 540],
+      ["@ws/better-auth/dist/client/equality.mjs", 523],
+      ["@ws/better-auth/dist/plugins/admin/client.mjs", 467],
+      ["@ws/better-auth/dist/plugins/last-login-method/client.mjs", 465],
+      ["@ws/better-auth/dist/plugins/username/error-codes.mjs", 451],
+      ["@ws/better-auth/dist/plugins/admin/access/statement.mjs", 418]
+    ]
+  },
+  "plugins": {
+    "esbuild": {
+      "min": 63482,
+      "gzip": 20830,
+      "br": 18389
+    },
+    "rolldown": {
+      "min": 62367,
+      "gzip": 20119,
+      "br": 17735
+    },
+    "modules": 69,
+    "serverish": [["better-call/dist/error.mjs", 2193]],
+    "top": [
+      ["@better-fetch/fetch/dist/index.js", 11813],
+      ["@ws/better-auth/dist/plugins/organization/error-codes.mjs", 5002],
+      ["@ws/passkey/dist/client.mjs", 2946],
+      [
+        "@simplewebauthn/browser/esm/helpers/identifyRegistrationError.js",
+        2469
+      ],
+      ["@ws/better-auth/dist/client/session-atom.mjs", 2307],
+      ["@ws/better-auth/dist/client/config.mjs", 2195],
+      ["better-call/dist/error.mjs", 2193],
+      ["@ws/api-key/dist/version-Cf7wjaIs.mjs", 2177],
+      ["@ws/better-auth/dist/client/session-refresh.mjs", 1941],
+      ["@ws/better-auth/dist/plugins/admin/error-codes.mjs", 1813],
+      ["@simplewebauthn/browser/esm/methods/startRegistration.js", 1788],
+      ["@ws/better-auth/dist/utils/url.mjs", 1783],
+      ["@ws/better-auth/dist/plugins/organization/client.mjs", 1693],
+      ["@ws/better-auth/dist/client/query.mjs", 1593],
+      ["@simplewebauthn/browser/esm/methods/startAuthentication.js", 1528],
+      ["@ws/better-auth/dist/client/parser.mjs", 1394],
+      ["@ws/better-auth/dist/plugins/access/access.mjs", 1011],
+      ["@ws/passkey/dist/version-C-5JOn_a.mjs", 987],
+      [
+        "@simplewebauthn/browser/esm/helpers/identifyAuthenticationError.js",
+        959
+      ],
+      ["@ws/core/dist/env/env-impl.mjs", 953],
+      ["nanostores/lifecycle/index.js", 929],
+      ["@ws/better-auth/dist/client/proxy.mjs", 861],
+      ["defu/dist/defu.mjs", 823],
+      ["@ws/better-auth/dist/client/online-manager.mjs", 797],
+      ["@ws/better-auth/dist/client/broadcast-channel.mjs", 762]
+    ]
+  },
+  "react": {
+    "esbuild": {
+      "min": 32150,
+      "gzip": 12054,
+      "br": 10781
+    },
+    "rolldown": {
+      "min": 31086,
+      "gzip": 11521,
+      "br": 10297
+    },
+    "modules": 27,
+    "serverish": [["better-call/dist/error.mjs", 2193]],
+    "top": [
+      ["@better-fetch/fetch/dist/index.js", 11801],
+      ["@ws/better-auth/dist/client/session-atom.mjs", 2306],
+      ["@ws/better-auth/dist/client/config.mjs", 2195],
+      ["better-call/dist/error.mjs", 2193],
+      ["@ws/better-auth/dist/client/session-refresh.mjs", 1935],
+      ["@ws/better-auth/dist/utils/url.mjs", 1783],
+      ["@ws/better-auth/dist/client/parser.mjs", 1394],
+      ["@ws/core/dist/env/env-impl.mjs", 953],
+      ["nanostores/lifecycle/index.js", 921],
+      ["@ws/better-auth/dist/client/proxy.mjs", 861],
+      ["defu/dist/defu.mjs", 823],
+      ["@ws/better-auth/dist/client/online-manager.mjs", 796],
+      ["@ws/better-auth/dist/client/broadcast-channel.mjs", 761],
+      ["nanostores/atom/index.js", 563],
+      ["@ws/better-auth/dist/client/focus-manager.mjs", 555],
+      ["@ws/better-auth/dist/client/equality.mjs", 522],
+      ["@ws/better-auth/dist/client/react/react-store.mjs", 295],
+      ["@ws/better-auth/dist/client/react/index.mjs", 295],
+      ["@ws/core/dist/utils/string.mjs", 257],
+      ["@ws/better-auth/dist/client/fetch-plugins.mjs", 207],
+      ["@ws/better-auth/dist/client/query-atom.mjs", 160],
+      ["@ws/core/dist/utils/url.mjs", 127],
+      ["@ws/better-auth/dist/utils/is-atom.mjs", 121],
+      ["@ws/core/dist/error/index.mjs", 113],
+      ["nanostores/listen-keys/index.js", 94]
+    ]
+  },
+  "svelte": {
+    "esbuild": {
+      "min": 31684,
+      "gzip": 11849,
+      "br": 10629
+    },
+    "rolldown": {
+      "min": 30621,
+      "gzip": 11311,
+      "br": 10116
+    },
+    "modules": 25,
+    "serverish": [["better-call/dist/error.mjs", 2193]],
+    "top": [
+      ["@better-fetch/fetch/dist/index.js", 11801],
+      ["@ws/better-auth/dist/client/session-atom.mjs", 2306],
+      ["@ws/better-auth/dist/client/config.mjs", 2195],
+      ["better-call/dist/error.mjs", 2193],
+      ["@ws/better-auth/dist/client/session-refresh.mjs", 1935],
+      ["@ws/better-auth/dist/utils/url.mjs", 1783],
+      ["@ws/better-auth/dist/client/parser.mjs", 1394],
+      ["@ws/core/dist/env/env-impl.mjs", 953],
+      ["nanostores/lifecycle/index.js", 921],
+      ["@ws/better-auth/dist/client/proxy.mjs", 861],
+      ["defu/dist/defu.mjs", 823],
+      ["@ws/better-auth/dist/client/online-manager.mjs", 796],
+      ["@ws/better-auth/dist/client/broadcast-channel.mjs", 757],
+      ["nanostores/atom/index.js", 563],
+      ["@ws/better-auth/dist/client/focus-manager.mjs", 555],
+      ["@ws/better-auth/dist/client/equality.mjs", 522],
+      ["@ws/better-auth/dist/client/svelte/index.mjs", 264],
+      ["@ws/core/dist/utils/string.mjs", 257],
+      ["@ws/better-auth/dist/client/fetch-plugins.mjs", 207],
+      ["@ws/core/dist/utils/url.mjs", 127],
+      ["@ws/better-auth/dist/utils/is-atom.mjs", 121],
+      ["@ws/better-auth/dist/client/query-atom.mjs", 118],
+      ["@ws/core/dist/error/index.mjs", 113],
+      ["@ws/core/dist/env/runtime.mjs", 57],
+      ["entries/svelte.js", 45]
+    ]
+  },
+  "type-only": {
+    "esbuild": {
+      "min": 24,
+      "gzip": 44,
+      "br": 28
+    },
+    "rolldown": {
+      "min": 25,
+      "gzip": 45,
+      "br": 29
+    },
+    "modules": 1,
+    "serverish": [],
+    "top": [["entries/type-only.js", 8]]
+  },
+  "vue": {
+    "esbuild": {
+      "min": 32461,
+      "gzip": 12160,
+      "br": 10868
+    },
+    "rolldown": {
+      "min": 31375,
+      "gzip": 11590,
+      "br": 10360
+    },
+    "modules": 26,
+    "serverish": [["better-call/dist/error.mjs", 2193]],
+    "top": [
+      ["@better-fetch/fetch/dist/index.js", 11801],
+      ["@ws/better-auth/dist/client/session-atom.mjs", 2306],
+      ["@ws/better-auth/dist/client/config.mjs", 2195],
+      ["better-call/dist/error.mjs", 2193],
+      ["@ws/better-auth/dist/client/session-refresh.mjs", 1935],
+      ["@ws/better-auth/dist/utils/url.mjs", 1780],
+      ["@ws/better-auth/dist/client/parser.mjs", 1394],
+      ["@ws/core/dist/env/env-impl.mjs", 953],
+      ["nanostores/lifecycle/index.js", 921],
+      ["@ws/better-auth/dist/client/proxy.mjs", 861],
+      ["defu/dist/defu.mjs", 823],
+      ["@ws/better-auth/dist/client/vue/index.mjs", 815],
+      ["@ws/better-auth/dist/client/online-manager.mjs", 796],
+      ["@ws/better-auth/dist/client/broadcast-channel.mjs", 761],
+      ["nanostores/atom/index.js", 563],
+      ["@ws/better-auth/dist/client/focus-manager.mjs", 555],
+      ["@ws/better-auth/dist/client/equality.mjs", 522],
+      ["@ws/core/dist/utils/string.mjs", 257],
+      ["@ws/better-auth/dist/client/vue/vue-store.mjs", 225],
+      ["@ws/better-auth/dist/client/fetch-plugins.mjs", 207],
+      ["@ws/core/dist/utils/url.mjs", 127],
+      ["@ws/better-auth/dist/utils/is-atom.mjs", 121],
+      ["@ws/better-auth/dist/client/query-atom.mjs", 118],
+      ["@ws/core/dist/error/index.mjs", 113],
+      ["@ws/core/dist/env/runtime.mjs", 57]
+    ]
+  }
+}

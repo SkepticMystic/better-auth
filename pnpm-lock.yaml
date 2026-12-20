@@ -332,6 +332,31 @@ importers:
         specifier: catalog:vitest
         version: 5.1.0(@types/node@25.9.4)(@vitest/coverage-istanbul@5.1.0)(@vitest/ui@5.1.0)(vite@8.3.8(@types/node@25.9.4)(jiti@2.7.0)(yaml@2.9.1))
 
+  bench/types:
+    dependencies:
+      '@better-auth/api-key':
+        specifier: workspace:*
+        version: link:../../packages/api-key
+      '@better-auth/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@better-auth/oauth-provider':
+        specifier: workspace:*
+        version: link:../../packages/oauth-provider
+      '@better-auth/passkey':
+        specifier: workspace:*
+        version: link:../../packages/passkey
+      better-auth:
+        specifier: workspace:*
+        version: link:../../packages/better-auth
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+
   docs:
     dependencies:
       '@ai-sdk/anthropic':

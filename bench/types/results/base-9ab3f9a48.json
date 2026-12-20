@@ -1,0 +1,79 @@
+{
+  "edge": {
+    "instantiations": 106171,
+    "types": 20776,
+    "symbols": 128995,
+    "memoryKB": 167013,
+    "errors": false
+  },
+  "heavy": {
+    "instantiations": 395901,
+    "types": 84987,
+    "symbols": 265310,
+    "memoryKB": 313567,
+    "errors": false
+  },
+  "minimal": {
+    "instantiations": 83788,
+    "types": 16692,
+    "symbols": 120759,
+    "memoryKB": 169433,
+    "errors": false
+  },
+  "plugin-admin": {
+    "instantiations": 97736,
+    "types": 19373,
+    "symbols": 126043,
+    "memoryKB": 171520,
+    "errors": false
+  },
+  "plugin-api-key": {
+    "instantiations": 88296,
+    "types": 17190,
+    "symbols": 122617,
+    "memoryKB": 176199,
+    "errors": false
+  },
+  "plugin-oauth-provider": {
+    "instantiations": 161914,
+    "types": 47167,
+    "symbols": 192211,
+    "memoryKB": 213768,
+    "errors": false
+  },
+  "plugin-organization": {
+    "instantiations": 204506,
+    "types": 53718,
+    "symbols": 200177,
+    "memoryKB": 213967,
+    "errors": false
+  },
+  "plugin-two-factor": {
+    "instantiations": 174791,
+    "types": 48806,
+    "symbols": 192786,
+    "memoryKB": 210831,
+    "errors": false
+  },
+  "repo:better-auth": {
+    "instantiations": 9420120,
+    "types": 836800,
+    "symbols": 2007600,
+    "memoryKB": 2242378,
+    "errors": false
+  },
+  "repo:oauth-provider": {
+    "instantiations": 6436498,
+    "types": 908106,
+    "symbols": 2166621,
+    "memoryKB": 2013335,
+    "errors": false
+  },
+  "repo:organization-tests": {
+    "instantiations": 2051708,
+    "types": 313057,
+    "symbols": 791355,
+    "memoryKB": 1005860,
+    "errors": false
+  }
+}

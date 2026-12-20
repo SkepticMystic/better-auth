@@ -1,0 +1,7 @@
+{
+  "extends": "../../../packages/better-auth/tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "../../../packages/better-auth/src"
+  },
+  "include": ["../../../packages/better-auth/src/plugins/organization/**/*.ts"]
+}

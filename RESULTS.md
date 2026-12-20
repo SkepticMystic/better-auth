@@ -30,6 +30,7 @@ Suites column = pass/fail/skip per suite on ref vs base (ref | base). "NEW" = fa
 | oauth-provider-jwt-subpath | ba131a51b | 0 | suite:cimd: 347/1/0 vs 347/1/0<br>suite:oauth-provider: 1378/0/0 vs 1378/0/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 | rate-limit-sweep | a307f6b3e | 0 | suite:better-auth: 3443/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 | session-endpoint-reuse | 3886d3ecb | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
+| sign-out-skip-reads | d0e4468f2 | 0 | suite:better-auth: 3443/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 
 (build/biome/cspell columns are exit codes; 0 = ok)
 

@@ -3,6 +3,7 @@ import { isSafeUrlScheme } from "@better-auth/core/utils/url";
 import { PACKAGE_VERSION } from "../../version";
 import type { twoFactor as twoFa } from ".";
 import { TWO_FACTOR_ERROR_CODES } from "./error-code";
+import type { TwoFactorOptions } from "./types";
 
 export * from "./error-code";
 
@@ -37,7 +38,7 @@ export const twoFactorClient = (
 	return {
 		id: "two-factor",
 		version: PACKAGE_VERSION,
-		$InferServerPlugin: {} as ReturnType<typeof twoFa>,
+		$InferServerPlugin: {} as ReturnType<typeof twoFa<TwoFactorOptions>>,
 		atomListeners: [
 			{
 				matcher: (path) => path.startsWith("/two-factor/"),

@@ -3,6 +3,7 @@ import type { BetterAuthClientPlugin } from "better-auth/types";
 import type { oauthDeviceAuthorization } from "./device-code";
 import type { oauthProvider } from "./oauth";
 import { buildSignedOAuthQuery } from "./signed-query";
+import type { OAuthOptions, Scope } from "./types";
 import { PACKAGE_VERSION } from "./version";
 
 export const oauthProviderClient = () => {
@@ -55,7 +56,9 @@ export const oauthProviderClient = () => {
 				},
 			},
 		],
-		$InferServerPlugin: {} as ReturnType<typeof oauthProvider>,
+		$InferServerPlugin: {} as ReturnType<
+			typeof oauthProvider<OAuthOptions<Scope[]>>
+		>,
 	} satisfies BetterAuthClientPlugin;
 };
 

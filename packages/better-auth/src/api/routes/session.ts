@@ -456,6 +456,12 @@ export const getSession = <Option extends BetterAuthOptions>() =>
 export const isStateful = (ctx: GenericEndpointContext): boolean =>
 	hasServerSessionStore(ctx.context.options);
 
+/**
+ * The endpoint `getSessionFromCtx` calls. Endpoints hold no per-request state,
+ * so one serves every call instead of a new one per session read.
+ */
+const getSessionEndpoint = getSession();
+
 export const getSessionFromCtx = async <
 	U extends Record<string, any> = Record<string, any>,
 	S extends Record<string, any> = Record<string, any>,
@@ -475,7 +481,7 @@ export const getSessionFromCtx = async <
 		};
 	}
 
-	const session = await getSession()({
+	const session = await getSessionEndpoint({
 		...ctx,
 		method: "GET",
 		asResponse: false,

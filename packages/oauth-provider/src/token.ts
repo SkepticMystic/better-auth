@@ -16,7 +16,7 @@ import {
 	isDpopProofError,
 	verifyDpopProof,
 } from "better-auth/oauth2";
-import { resolveSigningKey, signJWT, toExpJWT } from "better-auth/plugins";
+import { resolveSigningKey, signJWT, toExpJWT } from "better-auth/plugins/jwt";
 import type { Session, User } from "better-auth/types";
 import type { JWTPayload } from "jose";
 import { base64url, decodeProtectedHeader, SignJWT } from "jose";

@@ -5,7 +5,7 @@ import { INSECURE_REDIRECT_URI_MESSAGE } from "@better-auth/core/utils/redirect-
 import { deleteSessionCookie } from "better-auth/cookies";
 import { generateRandomString } from "better-auth/crypto";
 import { getJwks } from "better-auth/oauth2";
-import { resolveSigningKey, signJWT } from "better-auth/plugins";
+import { resolveSigningKey, signJWT } from "better-auth/plugins/jwt";
 import type { Session } from "better-auth/types";
 import { APIError } from "better-call";
 import type { JWTPayload } from "jose";

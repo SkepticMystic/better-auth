@@ -7,7 +7,7 @@ import type {
 	SchemaClient,
 	Scope,
 } from "@better-auth/oauth-provider";
-import { toExpJWT } from "better-auth/plugins";
+import { toExpJWT } from "better-auth/plugins/jwt";
 import { APIError } from "better-call";
 import type { MetadataDocumentResponseCacheHeaders } from "./client-store";
 import {

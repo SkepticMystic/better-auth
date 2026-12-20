@@ -97,6 +97,33 @@ describe("createAdapterFactory model identity", () => {
 	});
 });
 
+describe("createAdapterFactory debug logs", () => {
+	it("prints the factory's debug lines only when debugLogs is on", async () => {
+		const log = vi.spyOn(console, "log").mockImplementation(() => {});
+		try {
+			for (const [debugLogs, logs] of [
+				[undefined, false],
+				[false, false],
+				[true, true],
+				[{ findOne: true }, true],
+			] as const) {
+				const adapter = createAdapterFactory<BetterAuthOptions>({
+					config: { adapterId: "test-adapter", debugLogs },
+					adapter: () => createCustomAdapter(),
+				})({});
+				await adapter.findOne({
+					model: "user",
+					where: [{ field: "id", value: "user-id" }],
+				});
+				expect(log.mock.calls.length > 0, JSON.stringify(debugLogs)).toBe(logs);
+				log.mockClear();
+			}
+		} finally {
+			log.mockRestore();
+		}
+	});
+});
+
 describe("createAdapterFactory findMany select", () => {
 	it("omits unselected fields and skips their output transforms, including mapped ids", async () => {
 		const fieldTransformOutput = vi.fn((value: unknown) => {

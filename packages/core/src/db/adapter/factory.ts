@@ -156,6 +156,14 @@ export const createAdapterFactory =
 			}
 		};
 
+		// The factory's own calls build their arguments (the color checks read
+		// environment variables) before `debugLog` can drop them, so they are
+		// skipped entirely while debug logs are off.
+		const factoryDebugLog =
+			config.debugLogs === true || typeof config.debugLogs === "object"
+				? debugLog
+				: undefined;
+
 		const logger = createLogger(options.logger);
 
 		const getDefaultModelName = initGetDefaultModelName({
@@ -911,7 +919,7 @@ export const createAdapterFactory =
 					//@ts-expect-error
 					unsafeData.id = undefined;
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "create" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 4)}`,
 					`${formatMethod("create")} ${formatAction("Unsafe Input")}:`,
@@ -926,7 +934,7 @@ export const createAdapterFactory =
 						forceAllowId,
 					)) as T;
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "create" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 4)}`,
 					`${formatMethod("create")} ${formatAction("Parsed Input")}:`,
@@ -945,7 +953,7 @@ export const createAdapterFactory =
 							modelKey,
 						}),
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "create" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(3, 4)}`,
 					`${formatMethod("create")} ${formatAction("DB Result")}:`,
@@ -960,7 +968,7 @@ export const createAdapterFactory =
 						undefined,
 					);
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "create" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(4, 4)}`,
 					`${formatMethod("create")} ${formatAction("Parsed Result")}:`,
@@ -991,7 +999,7 @@ export const createAdapterFactory =
 				if (where.length === 0) {
 					return null;
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "update" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 4)}`,
 					`${formatMethod("update")} ${formatAction("Unsafe Input")}:`,
@@ -1001,7 +1009,7 @@ export const createAdapterFactory =
 				if (!config.disableTransformInput) {
 					data = (await transformInput(unsafeData, modelKey, "update")) as T;
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "update" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 4)}`,
 					`${formatMethod("update")} ${formatAction("Parsed Input")}:`,
@@ -1021,7 +1029,7 @@ export const createAdapterFactory =
 							update: data,
 						}),
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "update" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(3, 4)}`,
 					`${formatMethod("update")} ${formatAction("DB Result")}:`,
@@ -1036,7 +1044,7 @@ export const createAdapterFactory =
 						undefined,
 					);
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "update" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(4, 4)}`,
 					`${formatMethod("update")} ${formatAction("Parsed Result")}:`,
@@ -1062,7 +1070,7 @@ export const createAdapterFactory =
 					where: unsafeWhere,
 					action: "updateMany",
 				});
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "updateMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 4)}`,
 					`${formatMethod("updateMany")} ${formatAction("Unsafe Input")}:`,
@@ -1072,7 +1080,7 @@ export const createAdapterFactory =
 				if (!config.disableTransformInput) {
 					data = await transformInput(unsafeData, modelKey, "update");
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "updateMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 4)}`,
 					`${formatMethod("updateMany")} ${formatAction("Parsed Input")}:`,
@@ -1101,13 +1109,13 @@ export const createAdapterFactory =
 						`Adapter "${config.adapterId}" updateMany must return a finite number affected row count.`,
 					);
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "updateMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(3, 4)}`,
 					`${formatMethod("updateMany")} ${formatAction("DB Result")}:`,
 					{ model, data: updatedCount },
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "updateMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(4, 4)}`,
 					`${formatMethod("updateMany")} ${formatAction("Parsed Result")}:`,
@@ -1155,7 +1163,7 @@ export const createAdapterFactory =
 					// assume it's already transformed if transformation is disabled
 					join = unsafeJoin as never as JoinConfig;
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "findOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 3)}`,
 					`${formatMethod("findOne")}:`,
@@ -1177,7 +1185,7 @@ export const createAdapterFactory =
 							join: passJoinToAdapter ? join : undefined,
 						}),
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "findOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 3)}`,
 					`${formatMethod("findOne")} ${formatAction("DB Result")}:`,
@@ -1189,7 +1197,7 @@ export const createAdapterFactory =
 				if (!config.disableTransformOutput) {
 					transformed = await transformOutput(res, modelKey, select, join);
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "findOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(3, 3)}`,
 					`${formatMethod("findOne")} ${formatAction("Parsed Result")}:`,
@@ -1247,7 +1255,7 @@ export const createAdapterFactory =
 					// assume it's already transformed if transformation is disabled
 					join = unsafeJoin as never as JoinConfig;
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "findMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 3)}`,
 					`${formatMethod("findMany")}:`,
@@ -1271,7 +1279,7 @@ export const createAdapterFactory =
 							join: passJoinToAdapter ? join : undefined,
 						}),
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "findMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 3)}`,
 					`${formatMethod("findMany")} ${formatAction("DB Result")}:`,
@@ -1287,7 +1295,7 @@ export const createAdapterFactory =
 					);
 				}
 
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "findMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(3, 3)}`,
 					`${formatMethod("findMany")} ${formatAction("Parsed Result")}:`,
@@ -1316,7 +1324,7 @@ export const createAdapterFactory =
 				if (where.length === 0) {
 					return;
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "delete" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 2)}`,
 					`${formatMethod("delete")}:`,
@@ -1335,7 +1343,7 @@ export const createAdapterFactory =
 							where,
 						}),
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "delete" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 2)}`,
 					`${formatMethod("delete")} ${formatAction("DB Result")}:`,
@@ -1358,7 +1366,7 @@ export const createAdapterFactory =
 					where: unsafeWhere,
 					action: "deleteMany",
 				});
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "deleteMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 2)}`,
 					`${formatMethod("deleteMany")} ${formatAction("DeleteMany")}:`,
@@ -1377,7 +1385,7 @@ export const createAdapterFactory =
 							where,
 						}),
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "deleteMany" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 2)}`,
 					`${formatMethod("deleteMany")} ${formatAction("DB Result")}:`,
@@ -1401,7 +1409,7 @@ export const createAdapterFactory =
 					where: unsafeWhere,
 					action: "consumeOne",
 				});
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "consumeOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 3)}`,
 					`${formatMethod("consumeOne")} ${formatAction("ConsumeOne")}:`,
@@ -1428,7 +1436,7 @@ export const createAdapterFactory =
 								}),
 				);
 
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "consumeOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 3)}`,
 					`${formatMethod("consumeOne")} ${formatAction("DB Result")}:`,
@@ -1443,7 +1451,7 @@ export const createAdapterFactory =
 						undefined,
 					);
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "consumeOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(3, 3)}`,
 					`${formatMethod("consumeOne")} ${formatAction("Parsed Result")}:`,
@@ -1481,7 +1489,7 @@ export const createAdapterFactory =
 					where: unsafeWhere,
 					action: "incrementOne",
 				});
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "incrementOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 3)}`,
 					`${formatMethod("incrementOne")} ${formatAction("IncrementOne")}:`,
@@ -1533,7 +1541,7 @@ export const createAdapterFactory =
 								}),
 				);
 
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "incrementOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 3)}`,
 					`${formatMethod("incrementOne")} ${formatAction("DB Result")}:`,
@@ -1548,7 +1556,7 @@ export const createAdapterFactory =
 						undefined,
 					);
 				}
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "incrementOne" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(3, 3)}`,
 					`${formatMethod("incrementOne")} ${formatAction("Parsed Result")}:`,
@@ -1572,7 +1580,7 @@ export const createAdapterFactory =
 					where: unsafeWhere,
 					action: "count",
 				});
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "count" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(1, 2)}`,
 					`${formatMethod("count")}:`,
@@ -1594,7 +1602,7 @@ export const createAdapterFactory =
 							where,
 						}),
 				);
-				debugLog(
+				factoryDebugLog?.(
 					{ method: "count" },
 					`${formatTransactionId(thisTransactionId)} ${formatStep(2, 2)}`,
 					`${formatMethod("count")}:`,

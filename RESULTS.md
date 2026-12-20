@@ -95,4 +95,13 @@ Suites column = pass/fail/skip per suite on ref vs base (ref | base). "NEW" = fa
 - merged perf/oauth-provider-jwt-subpath
 - merged perf/rate-limit-sweep
 - merged perf/session-endpoint-reuse
+### Maintainer notes
+- **Only finding: perf/jwt-key-cache (and combined) adds 1 typecheck error**, in the test file `packages/better-auth/src/plugins/jwt/rotation.test.ts(138,21)`, TS2345 at `sign(otherSecret)`. The helper `sign` is typed for the first `auth` instance, and the new test builds a second instance with a different `secret`, so the `Auth<...>` types are incompatible (`Property 'secret' is missing`). The test passes at runtime (3446 pass vs 3442 on base). Fix: loosen the helper's parameter type or cast. Not a runtime regression.
+- Zero NEW test failures on any ref, on pr-12915, or on the combined ref (suites and e2e). No NEW failures needed a rerun.
+- All 16 non-held branches merged into base with no conflicts. sign-out-skip-reads (on hold) verified separately and is clean.
+- Base failures (not caused by any ref): better-auth haveibeenpwned.test.ts x6 (live HIBP API); cimd node.tls.test.ts x1 (no IPv6 `::1` port in sandbox); release-tooling release-collection.test.ts x1 ("credits pr-42 added by another PR", real failure on base main); e2e prisma-adapter 451 failures (sqlite, as expected). `pnpm typecheck` at base exits 2 with only the 3 e2e/adapter/test/prisma-adapter/auth.ts errors (missing generated prisma client). Because of that, tsc exit 2 on refs touching adapters is the same baseline error.
+- pr-12915 is branched off older main (merge-base 1aa7c0395, 386 files differ from 9ab3f9a48), so its suite counts differ from base by drift only (better-auth 3275 vs 3442, core 931 vs 1008) and its single skip is drift. I therefore also ran `pr-12915+base`: its 2 commits (dd1edc82f, 88583e781) cherry-picked onto 9ab3f9a48 (local only, not pushed; sha b606471b7): build ok, better-auth 3448/6 (same 6 HIBP failures), core 1008/0, typecheck clean, biome/cspell clean, 0 NEW. Note the cherry-picked set has +6 tests vs base.
+- e2e adapter suites were run only for refs whose diff matches /db/ or adapter (adapter-debug-log, adapter-output-keys, delete-skip-read) plus base and combined; they were identical to base (prisma 451 baseline failures only).
+- biome/cspell were run on changed files excluding md/json/yaml; all exit 0.
+- No attempt was made to stress-test the performance claims; this run checked correctness only.
 

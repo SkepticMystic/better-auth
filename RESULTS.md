@@ -22,6 +22,7 @@ Suites column = pass/fail/skip per suite on ref vs base (ref | base). "NEW" = fa
 | client-error-split | b9b640efb | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0<br>suite:core: 1008/0/0 vs 1008/0/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 | context-clone | b68f85b24 | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 | delete-skip-read | 646c22860 | 0 | suite:better-auth: 3443/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 2) | 0 | 0 | 0 (e2e ran) |
+| filter-output-fields | 99ab1e297 | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0<br>suite:core: 1011/0/0 vs 1008/0/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 
 (build/biome/cspell columns are exit codes; 0 = ok)
 

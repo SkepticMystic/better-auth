@@ -82,7 +82,14 @@ export const signOut = createAuthEndpoint(
 		let currentSession: Awaited<
 			ReturnType<typeof ctx.context.internalAdapter.findSession>
 		> | null = null;
-		if (sessionCookieToken) {
+		// The session is read only to find accounts for provider logout, which
+		// needs a provider that can build an end-session URL.
+		if (
+			sessionCookieToken &&
+			ctx.context.socialProviders.some(
+				(provider) => provider.createEndSessionURL,
+			)
+		) {
 			try {
 				currentSession =
 					await ctx.context.internalAdapter.findSession(sessionCookieToken);

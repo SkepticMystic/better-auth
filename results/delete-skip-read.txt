@@ -1,0 +1,116 @@
+{
+ "name": "delete-skip-read",
+ "sha": "646c22860",
+ "build": "0",
+ "suites": {
+  "suite:better-auth": {
+   "ref": {
+    "pass": 3443,
+    "fail": 6,
+    "skip": 0
+   },
+   "base": {
+    "pass": 3442,
+    "fail": 6,
+    "skip": 0
+   },
+   "exit": "1"
+  },
+  "e2e:adapter-factory": {
+   "ref": {
+    "pass": 48,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 48,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "e2e:drizzle-adapter": {
+   "ref": {
+    "pass": 1473,
+    "fail": 0,
+    "skip": 3
+   },
+   "base": {
+    "pass": 1473,
+    "fail": 0,
+    "skip": 3
+   },
+   "exit": "0"
+  },
+  "e2e:drizzle-v2-relations-adapter": {
+   "ref": {
+    "pass": 1494,
+    "fail": 0,
+    "skip": 3
+   },
+   "base": {
+    "pass": 1494,
+    "fail": 0,
+    "skip": 3
+   },
+   "exit": "0"
+  },
+  "e2e:kysely-adapter": {
+   "ref": {
+    "pass": 3096,
+    "fail": 0,
+    "skip": 6
+   },
+   "base": {
+    "pass": 3096,
+    "fail": 0,
+    "skip": 6
+   },
+   "exit": "0"
+  },
+  "e2e:memory-adapter": {
+   "ref": {
+    "pass": 480,
+    "fail": 0,
+    "skip": 1
+   },
+   "base": {
+    "pass": 480,
+    "fail": 0,
+    "skip": 1
+   },
+   "exit": "0"
+  },
+  "e2e:mongo-adapter": {
+   "ref": {
+    "pass": 375,
+    "fail": 0,
+    "skip": 1
+   },
+   "base": {
+    "pass": 375,
+    "fail": 0,
+    "skip": 1
+   },
+   "exit": "0"
+  },
+  "e2e:prisma-adapter": {
+   "ref": {
+    "pass": 981,
+    "fail": 451,
+    "skip": 16
+   },
+   "base": {
+    "pass": 981,
+    "fail": 451,
+    "skip": 16
+   },
+   "exit": "1"
+  }
+ },
+ "new": [],
+ "tc_new": [],
+ "tc_exit": "2",
+ "biome": "0",
+ "cspell": "0"
+}

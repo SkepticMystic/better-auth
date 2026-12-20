@@ -16,7 +16,7 @@ import {
 	NO_STORE_HEADERS,
 } from "better-auth/api";
 import { generateRandomString } from "better-auth/crypto";
-import { toExpJWT } from "better-auth/plugins";
+import { toExpJWT } from "better-auth/plugins/jwt";
 import { assertValidClientJwks } from "./client-jwks";
 import { stripReservedOAuthClientMetadataExtensions } from "./client-metadata";
 import {

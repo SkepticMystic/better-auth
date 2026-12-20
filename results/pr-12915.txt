@@ -1,0 +1,38 @@
+{
+ "name": "pr-12915",
+ "sha": "88583e781",
+ "build": "0",
+ "suites": {
+  "suite:better-auth": {
+   "ref": {
+    "pass": 3275,
+    "fail": 6,
+    "skip": 1
+   },
+   "base": {
+    "pass": 3442,
+    "fail": 6,
+    "skip": 0
+   },
+   "exit": "1"
+  },
+  "suite:core": {
+   "ref": {
+    "pass": 931,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 1008,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  }
+ },
+ "new": [],
+ "tc_new": [],
+ "tc_exit": "0",
+ "biome": "0",
+ "cspell": "0"
+}

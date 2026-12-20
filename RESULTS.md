@@ -12,6 +12,7 @@ Suites column = pass/fail/skip per suite on ref vs base (ref | base). "NEW" = fa
 | ref | sha | build | suites ref (p/f/s) vs base | NEW failures | typecheck NEW | biome | cspell | e2e NEW |
 |---|---|---|---|---|---|---|---|---|
 | base | 9ab3f9a48 | 0 | suite:api-key: 218/0/0 vs 218/0/0<br>suite:better-auth: 3442/6/0 vs 3442/6/0<br>suite:cimd: 347/1/0 vs 347/1/0<br>suite:cli: 451/0/1 vs 451/0/1<br>suite:core: 1008/0/0 vs 1008/0/0<br>suite:drizzle-adapter: 71/0/0 vs 71/0/0<br>suite:electron: 97/0/0 vs 97/0/0<br>suite:expo: 134/0/0 vs 134/0/0<br>suite:i18n: 18/0/0 vs 18/0/0<br>suite:kysely-adapter: 68/0/0 vs 68/0/0<br>suite:mcp: 103/0/0 vs 103/0/0<br>suite:memory-adapter: 27/0/0 vs 27/0/0<br>suite:mongo-adapter: 41/0/0 vs 41/0/0<br>suite:oauth-provider: 1378/0/0 vs 1378/0/0<br>suite:passkey: 95/0/0 vs 95/0/0<br>suite:prisma-adapter: 41/0/0 vs 41/0/0<br>suite:redis-storage: 15/0/0 vs 15/0/0<br>suite:release-tooling: 258/1/0 vs 258/1/0<br>suite:scim: 353/0/0 vs 353/0/0<br>suite:sso: 682/0/0 vs 682/0/0<br>suite:stripe: 199/0/0 vs 199/0/0<br>suite:test-utils: 3/0/0 vs 3/0/0 | 0 | 0 (tsc exit 2) | n/a | n/a | 0 (e2e ran) |
+| pr-12915 | 88583e781 | 0 | suite:better-auth: 3275/6/1 vs 3442/6/0<br>suite:core: 931/0/0 vs 1008/0/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 
 (build/biome/cspell columns are exit codes; 0 = ok)
 

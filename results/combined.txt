@@ -1,0 +1,391 @@
+{
+ "name": "combined",
+ "sha": "ef53e55b7",
+ "build": "0",
+ "suites": {
+  "suite:api-key": {
+   "ref": {
+    "pass": 222,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 218,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:better-auth": {
+   "ref": {
+    "pass": 3450,
+    "fail": 6,
+    "skip": 0
+   },
+   "base": {
+    "pass": 3442,
+    "fail": 6,
+    "skip": 0
+   },
+   "exit": "1"
+  },
+  "suite:cimd": {
+   "ref": {
+    "pass": 347,
+    "fail": 1,
+    "skip": 0
+   },
+   "base": {
+    "pass": 347,
+    "fail": 1,
+    "skip": 0
+   },
+   "exit": "1"
+  },
+  "suite:cli": {
+   "ref": {
+    "pass": 451,
+    "fail": 0,
+    "skip": 1
+   },
+   "base": {
+    "pass": 451,
+    "fail": 0,
+    "skip": 1
+   },
+   "exit": "0"
+  },
+  "suite:core": {
+   "ref": {
+    "pass": 1014,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 1008,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:drizzle-adapter": {
+   "ref": {
+    "pass": 71,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 71,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:electron": {
+   "ref": {
+    "pass": 97,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 97,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:expo": {
+   "ref": {
+    "pass": 134,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 134,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:i18n": {
+   "ref": {
+    "pass": 18,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 18,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:kysely-adapter": {
+   "ref": {
+    "pass": 68,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 68,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:mcp": {
+   "ref": {
+    "pass": 103,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 103,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:memory-adapter": {
+   "ref": {
+    "pass": 27,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 27,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:mongo-adapter": {
+   "ref": {
+    "pass": 41,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 41,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:oauth-provider": {
+   "ref": {
+    "pass": 1378,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 1378,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:passkey": {
+   "ref": {
+    "pass": 95,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 95,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:prisma-adapter": {
+   "ref": {
+    "pass": 41,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 41,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:redis-storage": {
+   "ref": {
+    "pass": 15,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 15,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:release-tooling": {
+   "ref": {
+    "pass": 258,
+    "fail": 1,
+    "skip": 0
+   },
+   "base": {
+    "pass": 258,
+    "fail": 1,
+    "skip": 0
+   },
+   "exit": "1"
+  },
+  "suite:scim": {
+   "ref": {
+    "pass": 353,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 353,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:sso": {
+   "ref": {
+    "pass": 682,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 682,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:stripe": {
+   "ref": {
+    "pass": 199,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 199,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "suite:test-utils": {
+   "ref": {
+    "pass": 3,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 3,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "e2e:adapter-factory": {
+   "ref": {
+    "pass": 48,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 48,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  },
+  "e2e:drizzle-adapter": {
+   "ref": {
+    "pass": 1473,
+    "fail": 0,
+    "skip": 3
+   },
+   "base": {
+    "pass": 1473,
+    "fail": 0,
+    "skip": 3
+   },
+   "exit": "0"
+  },
+  "e2e:drizzle-v2-relations-adapter": {
+   "ref": {
+    "pass": 1494,
+    "fail": 0,
+    "skip": 3
+   },
+   "base": {
+    "pass": 1494,
+    "fail": 0,
+    "skip": 3
+   },
+   "exit": "0"
+  },
+  "e2e:kysely-adapter": {
+   "ref": {
+    "pass": 3096,
+    "fail": 0,
+    "skip": 6
+   },
+   "base": {
+    "pass": 3096,
+    "fail": 0,
+    "skip": 6
+   },
+   "exit": "0"
+  },
+  "e2e:memory-adapter": {
+   "ref": {
+    "pass": 480,
+    "fail": 0,
+    "skip": 1
+   },
+   "base": {
+    "pass": 480,
+    "fail": 0,
+    "skip": 1
+   },
+   "exit": "0"
+  },
+  "e2e:mongo-adapter": {
+   "ref": {
+    "pass": 375,
+    "fail": 0,
+    "skip": 1
+   },
+   "base": {
+    "pass": 375,
+    "fail": 0,
+    "skip": 1
+   },
+   "exit": "0"
+  },
+  "e2e:prisma-adapter": {
+   "ref": {
+    "pass": 981,
+    "fail": 451,
+    "skip": 16
+   },
+   "base": {
+    "pass": 981,
+    "fail": 451,
+    "skip": 16
+   },
+   "exit": "1"
+  }
+ },
+ "new": [],
+ "tc_new": [
+  "packages/better-auth/src/plugins/jwt/rotation.test.ts: error TS2345: Argument of type 'Auth<{ secret: string; plugins: [{ id: \"jwt\"; version: string; options: NoInfer<{ adapter: { getJwks: () => Promise<Jwk[]>; createJwk: (data: Omit<Jwk, \"id\">) => Promise<{ id: string; createdAt: Date; expiresAt?: Date | undefined; alg?: \"EdDSA\" | \"ES256\" | \"ES512\" | \"PS256\" | \"RS256\" | undefined; publicKey: string; privateKey: string; crv?: \"Ed25519\" | \"P-256\" | \"P-521\" | undefined; }>; }; }>; init(ctx: AuthContext): { context: { sessionConfig: { cookieCacheSigner: CookieCacheSigner; updateAge: number; expiresIn: number; freshAge: number; cookieRefreshCache: false | { enabled: true; updateAge: number; }; }; }; } | undefined; endpoints: { getJwks: StrictEndpoint<string, { method: \"GET\"; metadata: { openapi: { operationId: string; description: string; responses: { \"200\": { description: string; content: { \"application/json\": { schema: { type: \"object\"; properties: { keys: { type: string; description: string; items: { type: string; properties: { kid: { type: string; description: string; }; kty: { type: string; description: string; }; alg: { type: string; description: string; }; use: { type: string; description: string; enum: string[]; nullable: boolean; }; n: { type: string; description: string; nullable: boolean; }; e: { type: string; description: string; nullable: boolean; }; crv: { type: string; description: string; nullable: boolean; }; x: { type: string; description: string; nullable: boolean; }; y: { type: string; description: string; nullable: boolean; }; }; required: string[]; }; }; }; required: string[]; }; }; }; }; }; }; }; }, JSONWebKeySet>; getToken: StrictEndpoint<\"/token\", { method: \"GET\"; requireHeaders: true; use: Middleware<MiddlewareOptions, (inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<{ session: { session: Record<string, any> & { id: string; createdAt: Date; updatedAt: Date; userId: string; expiresAt: Date; token: string; ipAddress?: string | null | undefined; userAgent?: string | null | undefined; }; user: Record<string, any> & { id: string; createdAt: Date; updatedAt: Date; email: string; emailVerified: boolean; name: string; image?: string | null | undefined; }; }; }>>[]; metadata: { openapi: { operationId: string; description: string; responses: { 200: { description: string; content: { \"application/json\": { schema: { type: \"object\"; properties: { token: { type: string; }; }; }; }; }; }; }; }; }; }, { token: string; }>; signJWT: StrictEndpoint<string, { method: \"POST\"; metadata: { $Infer: { body: { payload: JWTPayload; overrideOptions?: JwtOptions | undefined; }; }; }; body: ZodObject<{ payload: ZodRecord<ZodString, ZodAny>; overrideOptions: ZodOptional<ZodRecord<ZodString, ZodAny>>; }, $strip>; }, { token: string; }>; verifyJWT: StrictEndpoint<string, { method: \"POST\"; metadata: { $Infer: { body: { token: string; issuer?: string | undefined; }; response: { payload: { [key: string]: any; sub: string; aud: string; } | null; }; }; }; body: ZodObject<{ token: ZodString; issuer: ZodOptional<ZodString>; }, $strip>; }, { payload: (JWTPayload & Required<Pick<JWTPayload, \"sub\" | \"aud\">>) | null; }>; }; hooks: { after: { matcher(context: HookEndpointContext): boolean; handler: Middleware<MiddlewareOptions, (inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<void>>; }[]; }; schema: { jwks: { fields: { publicKey: { type: \"string\"; required: true; }; privateKey: { type: \"string\"; required: true; }; createdAt: { type: \"date\"; required: true; }; expiresAt: { type: \"date\"; required: false; }; alg: { type: \"string\"; required: false; }; crv: { type: \"string\"; required: false; }; }; }; }; }]; }>' is not assignable to parameter of type 'Auth<{ plugins: [{ id: \"jwt\"; version: string; options: NoInfer<{ adapter: { getJwks: () => Promise<Jwk[]>; createJwk: (data: Omit<Jwk, \"id\">) => Promise<{ id: string; createdAt: Date; expiresAt?: Date | undefined; alg?: \"EdDSA\" | \"ES256\" | \"ES512\" | \"PS256\" | \"RS256\" | undefined; publicKey: string; privateKey: string; crv?: \"Ed25519\" | \"P-256\" | \"P-521\" | undefined; }>; }; }>; init(ctx: AuthContext): { context: { sessionConfig: { cookieCacheSigner: CookieCacheSigner; updateAge: number; expiresIn: number; freshAge: number; cookieRefreshCache: false | { enabled: true; updateAge: number; }; }; }; } | undefined; endpoints: { getJwks: StrictEndpoint<string, { method: \"GET\"; metadata: { openapi: { operationId: string; description: string; responses: { \"200\": { description: string; content: { \"application/json\": { schema: { type: \"object\"; properties: { keys: { type: string; description: string; items: { type: string; properties: { kid: { type: string; description: string; }; kty: { type: string; description: string; }; alg: { type: string; description: string; }; use: { type: string; description: string; enum: string[]; nullable: boolean; }; n: { type: string; description: string; nullable: boolean; }; e: { type: string; description: string; nullable: boolean; }; crv: { type: string; description: string; nullable: boolean; }; x: { type: string; description: string; nullable: boolean; }; y: { type: string; description: string; nullable: boolean; }; }; required: string[]; }; }; }; required: string[]; }; }; }; }; }; }; }; }, JSONWebKeySet>; getToken: StrictEndpoint<\"/token\", { method: \"GET\"; requireHeaders: true; use: Middleware<MiddlewareOptions, (inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<{ session: { session: Record<string, any> & { id: string; createdAt: Date; updatedAt: Date; userId: string; expiresAt: Date; token: string; ipAddress?: string | null | undefined; userAgent?: string | null | undefined; }; user: Record<string, any> & { id: string; createdAt: Date; updatedAt: Date; email: string; emailVerified: boolean; name: string; image?: string | null | undefined; }; }; }>>[]; metadata: { openapi: { operationId: string; description: string; responses: { 200: { description: string; content: { \"application/json\": { schema: { type: \"object\"; properties: { token: { type: string; }; }; }; }; }; }; }; }; }; }, { token: string; }>; signJWT: StrictEndpoint<string, { method: \"POST\"; metadata: { $Infer: { body: { payload: JWTPayload; overrideOptions?: JwtOptions | undefined; }; }; }; body: ZodObject<{ payload: ZodRecord<ZodString, ZodAny>; overrideOptions: ZodOptional<ZodRecord<ZodString, ZodAny>>; }, $strip>; }, { token: string; }>; verifyJWT: StrictEndpoint<string, { method: \"POST\"; metadata: { $Infer: { body: { token: string; issuer?: string | undefined; }; response: { payload: { [key: string]: any; sub: string; aud: string; } | null; }; }; }; body: ZodObject<{ token: ZodString; issuer: ZodOptional<ZodString>; }, $strip>; }, { payload: (JWTPayload & Required<Pick<JWTPayload, \"sub\" | \"aud\">>) | null; }>; }; hooks: { after: { matcher(context: HookEndpointContext): boolean; handler: Middleware<MiddlewareOptions, (inputContext: MiddlewareInputContext<MiddlewareOptions>) => Promise<void>>; }[]; }; schema: { jwks: { fields: { publicKey: { type: \"string\"; required: true; }; privateKey: { type: \"string\"; required: true; }; createdAt: { type: \"date\"; required: true; }; expiresAt: { type: \"date\"; required: false; }; alg: { type: \"string\"; required: false; }; crv: { type: \"string\"; required: false; }; }; }; }; }]; }>'."
+ ],
+ "tc_exit": "2",
+ "biome": "0",
+ "cspell": "0"
+}

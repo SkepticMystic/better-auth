@@ -18,6 +18,7 @@ Suites column = pass/fail/skip per suite on ref vs base (ref | base). "NEW" = fa
 | adapter-output-keys | f3319c079 | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0<br>suite:core: 1008/0/0 vs 1008/0/0 | 0 | 0 (tsc exit 2) | 0 | 0 | 0 (e2e ran) |
 | api-key-usage-write | a6ea75443 | 0 | suite:api-key: 222/0/0 vs 218/0/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 | auth-middleware-use | cddaff773 | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0<br>suite:core: 1010/0/0 vs 1008/0/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
+| chunked-cookie-precheck | d7d0d2306 | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 
 (build/biome/cspell columns are exit codes; 0 = ok)
 

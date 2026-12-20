@@ -16,12 +16,21 @@ interface MemoryRateLimitEntry {
 const memory = new Map<string, MemoryRateLimitEntry>();
 
 // Cap the in-process store so a flood of distinct keys (e.g. spoofed IPs)
-// cannot grow it without bound. Sweeping expired entries on each access keeps
-// the live set small; the cap is the hard ceiling once everything is fresh.
+// cannot grow it without bound. Sweeping expired entries keeps the live set
+// small; the cap is the hard ceiling once everything is fresh.
 const MEMORY_STORE_MAX_ENTRIES = 100_000;
 
-function pruneMemoryStore() {
-	const now = Date.now();
+// A sweep walks every entry, so it runs at most once per interval instead of
+// on every request: reads already ignore expired entries. Over the cap it runs
+// right away, so eviction still only drops live entries.
+const MEMORY_STORE_SWEEP_INTERVAL_MS = 1000;
+let nextSweepAt = 0;
+
+function pruneMemoryStore(now: number) {
+	if (now < nextSweepAt && memory.size <= MEMORY_STORE_MAX_ENTRIES) {
+		return;
+	}
+	nextSweepAt = now + MEMORY_STORE_SWEEP_INTERVAL_MS;
 	for (const [key, entry] of memory) {
 		if (now >= entry.expiresAt) {
 			memory.delete(key);
@@ -307,9 +316,14 @@ function getRateLimitStorage(
 			// Single-threaded JS makes this read-decide-write atomic: no other
 			// request runs between the `memory.get` and the `memory.set` below.
 			async consume(key, rule) {
-				pruneMemoryStore();
 				const now = Date.now();
+				pruneMemoryStore(now);
 				const entry = memory.get(key);
+				if (entry && now >= entry.expiresAt) {
+					// Expired but not swept yet: drop it so the new window is inserted
+					// last, as it would be after a sweep.
+					memory.delete(key);
+				}
 				const current = entry && now < entry.expiresAt ? entry.data : undefined;
 				const decision = decideConsume(current, rule, now);
 				if (decision.allowed) {

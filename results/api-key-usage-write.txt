@@ -1,0 +1,25 @@
+{
+ "name": "api-key-usage-write",
+ "sha": "a6ea75443",
+ "build": "0",
+ "suites": {
+  "suite:api-key": {
+   "ref": {
+    "pass": 222,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 218,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  }
+ },
+ "new": [],
+ "tc_new": [],
+ "tc_exit": "0",
+ "biome": "0",
+ "cspell": "0"
+}

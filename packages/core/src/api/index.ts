@@ -65,8 +65,18 @@ export const optionsMiddleware = createMiddleware(async () => {
 	return {} as AuthContext;
 });
 
+/**
+ * The middlewares that type `ctx.context` return `{}` and do nothing else, but
+ * better-call runs every `use` entry as a full middleware on each call (its own
+ * context object, cookie parse and header copy). Pass them for their types
+ * only: the runtime list stays empty.
+ */
+function typeOnly<T extends MiddlewareHandler[]>(_middlewares: T): T {
+	return [] as unknown as T;
+}
+
 export const createAuthMiddleware = createMiddleware.create({
-	use: [
+	use: typeOnly([
 		optionsMiddleware,
 		/**
 		 * Only use for post hooks
@@ -77,11 +87,11 @@ export const createAuthMiddleware = createMiddleware.create({
 				responseHeaders?: Headers | undefined;
 			};
 		}),
-	],
+	]),
 });
 
 const createEndpointWithAuthContext = createEndpoint.create({
-	use: [optionsMiddleware],
+	use: typeOnly([optionsMiddleware]),
 });
 
 type AuthEndpointHandler<

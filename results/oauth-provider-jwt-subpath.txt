@@ -1,0 +1,38 @@
+{
+ "name": "oauth-provider-jwt-subpath",
+ "sha": "ba131a51b",
+ "build": "0",
+ "suites": {
+  "suite:cimd": {
+   "ref": {
+    "pass": 347,
+    "fail": 1,
+    "skip": 0
+   },
+   "base": {
+    "pass": 347,
+    "fail": 1,
+    "skip": 0
+   },
+   "exit": "1"
+  },
+  "suite:oauth-provider": {
+   "ref": {
+    "pass": 1378,
+    "fail": 0,
+    "skip": 0
+   },
+   "base": {
+    "pass": 1378,
+    "fail": 0,
+    "skip": 0
+   },
+   "exit": "0"
+  }
+ },
+ "new": [],
+ "tc_new": [],
+ "tc_exit": "0",
+ "biome": "0",
+ "cspell": "0"
+}

@@ -106,6 +106,10 @@ describe("internal adapter test", async () => {
 						return;
 					},
 				},
+				// Makes user deletes read the row first, which a test below races.
+				delete: {
+					async before() {},
+				},
 			},
 			verification: {
 				create: {

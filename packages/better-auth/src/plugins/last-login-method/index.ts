@@ -164,8 +164,15 @@ export const lastLoginMethod = <O extends LastLoginMethodOptions>(
 		hooks: {
 			after: [
 				{
-					matcher() {
-						return true;
+					// Only a response that sets the session cookie records the method.
+					matcher(context) {
+						const sessionTokenName =
+							context.context.authCookies.sessionToken.name;
+						return (
+							context.context.responseHeaders
+								?.getSetCookie?.()
+								.some((cookie) => cookie.includes(sessionTokenName)) ?? false
+						);
 					},
 					handler: createAuthMiddleware(async (ctx) => {
 						const lastUsedLoginMethod = resolveMethod(ctx);

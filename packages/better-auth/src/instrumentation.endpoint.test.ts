@@ -24,6 +24,7 @@ import {
 	vi,
 } from "vitest";
 import { createAuthMiddleware } from "./api";
+import { jwt, lastLoginMethod, multiSession, oneTimeToken } from "./plugins";
 import { getTestInstance } from "./test-utils";
 
 let exporter: InMemorySpanExporter;
@@ -50,6 +51,14 @@ async function createTestInstance(options: BetterAuthOptions = {}) {
 				middleware: createAuthMiddleware(async () => {}),
 			},
 		],
+		hooks: {
+			after: [
+				{
+					matcher: () => true,
+					handler: createAuthMiddleware(async () => {}),
+				},
+			],
+		},
 		async onRequest() {
 			return;
 		},
@@ -63,8 +72,8 @@ async function createTestInstance(options: BetterAuthOptions = {}) {
 			before: createAuthMiddleware(async () => {}),
 			after: createAuthMiddleware(async () => {}),
 		},
-		plugins: [otelPlugin],
 		...options,
+		plugins: [otelPlugin, ...(options.plugins ?? [])],
 	});
 }
 
@@ -177,13 +186,36 @@ describe("endpoints instrumentation", () => {
 		await instance.client.getSession();
 
 		const afterHookSpan = await waitForSpan(
-			(s) => s.name === "hook after /get-session plugin:bearer",
+			(s) => s.name === `hook after /get-session plugin:${PLUGIN_ID}`,
 		);
 		expect(afterHookSpan.attributes).toMatchObject({
 			[ATTR_HOOK_TYPE]: "after",
-			[ATTR_CONTEXT]: "plugin:bearer",
+			[ATTR_CONTEXT]: `plugin:${PLUGIN_ID}`,
 			[ATTR_OPERATION_ID]: "getSession",
 		});
+	});
+
+	it("skips plugin after hooks that have nothing to do", async () => {
+		// getTestInstance also installs bearer.
+		const instance = await createTestInstance({
+			plugins: [
+				multiSession(),
+				oneTimeToken({ setOttHeaderOnNewSession: true }),
+				lastLoginMethod(),
+				jwt(),
+			],
+		});
+		// No session cookie: no hook has a session, cookie or header to add.
+		await instance.client.getSession();
+		await waitForSpan((s) => s.name === "GET /get-session");
+
+		const pluginHookSpans = exporter
+			.getFinishedSpans()
+			.map((s) => s.name)
+			.filter((name) => name.startsWith("hook after /get-session plugin:"));
+		expect(pluginHookSpans).toEqual([
+			`hook after /get-session plugin:${PLUGIN_ID}`,
+		]);
 	});
 
 	it("emits spans for global hooks", async () => {

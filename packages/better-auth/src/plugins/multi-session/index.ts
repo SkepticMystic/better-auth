@@ -322,7 +322,10 @@ export const multiSession = (options?: MultiSessionConfig | undefined) => {
 		hooks: {
 			after: [
 				{
-					matcher: () => true,
+					// Only a response that sets a new session's cookie adds a device session.
+					matcher: (context) =>
+						!!context.context.newSession &&
+						!!context.context.responseHeaders?.has("set-cookie"),
 					handler: createAuthMiddleware(async (ctx) => {
 						const cookieString = ctx.context.responseHeaders?.get("set-cookie");
 						if (!cookieString) return;

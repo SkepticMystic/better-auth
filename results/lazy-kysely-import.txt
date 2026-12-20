@@ -1,0 +1,25 @@
+{
+ "name": "lazy-kysely-import",
+ "sha": "2eccf469f",
+ "build": "0",
+ "suites": {
+  "suite:better-auth": {
+   "ref": {
+    "pass": 3443,
+    "fail": 6,
+    "skip": 0
+   },
+   "base": {
+    "pass": 3442,
+    "fail": 6,
+    "skip": 0
+   },
+   "exit": "1"
+  }
+ },
+ "new": [],
+ "tc_new": [],
+ "tc_exit": "0",
+ "biome": "0",
+ "cspell": "0"
+}

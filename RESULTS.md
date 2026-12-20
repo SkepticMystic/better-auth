@@ -26,6 +26,7 @@ Suites column = pass/fail/skip per suite on ref vs base (ref | base). "NEW" = fa
 | hook-matchers | 666782993 | 0 | suite:better-auth: 3443/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 | jwe-key-cache | 87618d7a3 | 0 | suite:better-auth: 3442/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 | jwt-key-cache | 5d39556b5 | 0 | suite:better-auth: 3446/6/0 vs 3442/6/0 | 0 | 1 (tsc exit 2) | 0 | 0 | 0 (not run) |
+| lazy-kysely-import | 2eccf469f | 0 | suite:better-auth: 3443/6/0 vs 3442/6/0 | 0 | 0 (tsc exit 0) | 0 | 0 | 0 (not run) |
 
 (build/biome/cspell columns are exit codes; 0 = ok)
 

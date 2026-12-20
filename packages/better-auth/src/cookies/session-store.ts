@@ -219,7 +219,9 @@ export function getChunkedCookie(
 	const chunks: Array<{ index: number; value: string }> = [];
 
 	const cookieHeader = ctx.headers?.get("cookie");
-	if (!cookieHeader) {
+	// Cookie names are read verbatim, so a header without `${cookieName}.`
+	// carries no chunk and needs no second parse.
+	if (!cookieHeader?.includes(`${cookieName}.`)) {
 		return null;
 	}
 

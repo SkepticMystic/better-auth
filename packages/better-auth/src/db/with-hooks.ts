@@ -27,6 +27,12 @@ export function getWithHooks(
 ) {
 	const withSpan = createWithSpan(ctx.options);
 	const hooksEntries = ctx.hooks;
+	// The delete wrappers read the rows first only to hand them to delete hooks.
+	const hasDeleteHooks = (model: BaseModelNames) =>
+		hooksEntries.some(
+			({ hooks }) =>
+				hooks[model]?.delete?.before || hooks[model]?.delete?.after,
+		);
 	async function createWithHooks<T extends Record<string, any>>(
 		data: T,
 		model: BaseModelNames,
@@ -278,13 +284,16 @@ export function getWithHooks(
 			| undefined,
 	) {
 		const context = tryGetCurrentAuthEndpointContext();
-		const currentAdapter = await getCurrentAdapter(adapter);
-		const entities = await currentAdapter.findMany<T>({
-			model,
-			where,
-			limit: 1,
-		});
-		const entityToDelete = entities[0] || null;
+		const withHooks = hasDeleteHooks(model);
+		let entityToDelete: T | null = null;
+		if (withHooks) {
+			const entities = await (await getCurrentAdapter(adapter)).findMany<T>({
+				model,
+				where,
+				limit: 1,
+			});
+			entityToDelete = entities[0] || null;
+		}
 
 		if (entityToDelete) {
 			for (const { source, hooks } of hooksEntries) {
@@ -314,8 +323,10 @@ export function getWithHooks(
 
 		const shouldRunAdapterDelete =
 			!customDeleteFn || customDeleteFn.executeMainFn;
+		// Without delete hooks nothing was read, so delete unconditionally:
+		// adapters treat deleting a missing row as a no-op.
 		const deleted =
-			shouldRunAdapterDelete && entityToDelete
+			shouldRunAdapterDelete && (entityToDelete || !withHooks)
 				? await (await getCurrentAdapter(adapter)).delete({
 						model,
 						where,
@@ -357,11 +368,12 @@ export function getWithHooks(
 			| undefined,
 	) {
 		const context = tryGetCurrentAuthEndpointContext();
-		const currentAdapter = await getCurrentAdapter(adapter);
-		const entitiesToDelete = await currentAdapter.findMany<T>({
-			model,
-			where,
-		});
+		const entitiesToDelete = hasDeleteHooks(model)
+			? await (await getCurrentAdapter(adapter)).findMany<T>({
+					model,
+					where,
+				})
+			: [];
 
 		for (const entity of entitiesToDelete) {
 			for (const { source, hooks } of hooksEntries) {

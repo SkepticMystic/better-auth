@@ -1094,9 +1094,20 @@ describe("delete user when a database statement fails", () => {
 		for (const spy of spies.splice(0)) spy.mockRestore();
 	});
 
-	async function deleteUserWithFailingStatement(failing: string | null) {
+	async function deleteUserWithFailingStatement(
+		failing: string | null,
+		{ deleteHooks = false }: { deleteHooks?: boolean } = {},
+	) {
 		const { auth, client, db, signInWithTestUser } = await getTestInstance({
 			user: { deleteUser: { enabled: true } },
+			// Delete hooks make the deletion read the user and account rows first,
+			// so those lookups can be faulted too.
+			...(deleteHooks && {
+				databaseHooks: {
+					user: { delete: { before: async () => {} } },
+					account: { delete: { before: async () => {} } },
+				},
+			}),
 		});
 		const { user, headers } = await signInWithTestUser();
 		const sessionsBefore = await db.findMany({
@@ -1142,6 +1153,7 @@ describe("delete user when a database statement fails", () => {
 	it("fails and deletes nothing when the user lookup fails", async () => {
 		const result = await deleteUserWithFailingStatement(
 			'select "primary".* from (select * from "user" where "user"."id" = ? limit ?) as "primary"',
+			{ deleteHooks: true },
 		);
 
 		expect(result.failed).toBe(true);
@@ -1155,6 +1167,7 @@ describe("delete user when a database statement fails", () => {
 	it("fails and deletes nothing when the account lookup fails", async () => {
 		const result = await deleteUserWithFailingStatement(
 			'select "primary".* from (select * from "account" where "account"."userId" = ? limit ?) as "primary"',
+			{ deleteHooks: true },
 		);
 
 		expect(result.failed).toBe(true);

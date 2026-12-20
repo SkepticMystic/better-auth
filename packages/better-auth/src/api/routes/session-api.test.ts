@@ -835,7 +835,8 @@ describe("revoke-session when the session is not deleted", () => {
 	it("does not report success when the session lookup before the delete fails", async () => {
 		let failed = false;
 		const { response, remaining } = await revokeFromAnotherDevice(
-			{},
+			// The session is only read before the delete when delete hooks need it.
+			{ databaseHooks: { session: { delete: { before: async () => {} } } } },
 			async (auth) => {
 				// Fail at the driver so the fault reaches the lookup wherever it runs.
 				const { options } = await auth.$context;
@@ -861,6 +862,34 @@ describe("revoke-session when the session is not deleted", () => {
 		expect(failed).toBe(true);
 		expect(remaining).not.toBeNull();
 		expect(response.data?.status).not.toBe(true);
+	});
+
+	it("deletes the session without reading it first when no delete hooks are registered", async () => {
+		const statements: string[] = [];
+		const { response, remaining } = await revokeFromAnotherDevice(
+			{},
+			async (auth) => {
+				const { options } = await auth.$context;
+				const sqlite = options.database as DatabaseSync;
+				const prepare = sqlite.prepare.bind(sqlite);
+				const spy = vi
+					.spyOn(sqlite, "prepare")
+					.mockImplementation((sql: string) => {
+						statements.push(sql);
+						return prepare(sql);
+					});
+				spies.push(spy);
+			},
+		);
+
+		expect(response.data).toMatchObject({ status: true });
+		expect(remaining).toBeNull();
+		expect(statements).toContain(
+			'delete from "session" where "session"."token" = ?',
+		);
+		expect(statements).not.toContain(
+			'select "primary".* from (select * from "session" where "session"."token" = ? limit ?) as "primary"',
+		);
 	});
 
 	it("reports success and ends the session when the deletion succeeds", async () => {

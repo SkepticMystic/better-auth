@@ -8,6 +8,7 @@ import type { BetterFetch } from "@better-fetch/fetch";
 import type { JSONWebKeySet } from "jose";
 import { PACKAGE_VERSION } from "../../version";
 import type { jwt } from "./index";
+import type { JwtOptions } from "./types";
 
 interface JwtClientOptions {
 	jwks?: {
@@ -27,7 +28,7 @@ export const jwtClient = (options?: JwtClientOptions) => {
 	return {
 		id: "better-auth-client",
 		version: PACKAGE_VERSION,
-		$InferServerPlugin: {} as ReturnType<typeof jwt>,
+		$InferServerPlugin: {} as ReturnType<typeof jwt<JwtOptions>>,
 		pathMethods: {
 			[jwksPath]: "GET",
 		},

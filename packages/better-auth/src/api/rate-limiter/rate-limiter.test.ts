@@ -165,6 +165,64 @@ describe("rate-limiter", async () => {
 	});
 });
 
+describe("memory rate-limit store", async () => {
+	const { auth } = await getTestInstance(
+		{ rateLimit: { enabled: true, window: 10, max: 1 } },
+		{ disableTestUser: true },
+	);
+	const request = (ip: string) =>
+		auth.handler(
+			new Request("http://localhost:3000/api/auth/ok", {
+				headers: { "x-forwarded-for": ip },
+			}),
+		);
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	it("sweeps expired keys at most once per second and re-inserts a reused key last", async () => {
+		// The store is module-level: start past every window and sweep that
+		// earlier tests in this file scheduled, so the first request sweeps.
+		vi.useFakeTimers({ now: Date.now() + 60 * 60_000 });
+		const [a, b, c] = ["203.0.113.201", "203.0.113.202", "203.0.113.203"];
+		const key = (ip: string) => createRateLimitKey(ip, "/ok");
+		// The store is module-private: capture it from the `set` that records
+		// the first client's window.
+		const set = vi.spyOn(Map.prototype, "set");
+		const first = await request(a);
+		const store = set.mock.contexts[
+			set.mock.calls.findIndex(([k]) => k === key(a))
+		] as Map<string, unknown>;
+		set.mockRestore();
+		expect(first.status).toBe(200);
+		expect(store.has(key(a))).toBe(true);
+		expect((await request(a)).status).toBe(429);
+
+		// Another client's request sweeps the store just before a's window ends.
+		vi.advanceTimersByTime(9_500);
+		expect((await request(b)).status).toBe(200);
+		// a has expired, but the store was swept less than a second ago, so a
+		// third client's request leaves a's entry in place.
+		vi.advanceTimersByTime(700);
+		expect((await request(c)).status).toBe(200);
+		expect(store.has(key(a))).toBe(true);
+
+		// a's next request opens a new window and moves a's key after b and c,
+		// where a sweep would have put it: the store evicts the oldest keys first
+		// when it is over its cap.
+		expect((await request(a)).status).toBe(200);
+		expect([...store.keys()].slice(-3)).toEqual([key(b), key(c), key(a)]);
+		expect((await request(a)).status).toBe(429);
+
+		// Later requests sweep again: b's window has ended, a's and c's have not.
+		vi.advanceTimersByTime(9_400);
+		expect((await request(c)).status).toBe(429);
+		expect(store.has(key(b))).toBe(false);
+		expect(store.has(key(a))).toBe(true);
+	});
+});
+
 describe("atomic concurrent enforcement", () => {
 	for (const storage of ["memory", "database"] as const) {
 		describe(`${storage} storage`, async () => {

@@ -29,12 +29,43 @@ describe("sign-out", async () => {
 	});
 
 	it("should clear local session cookie when reading the session fails", async () => {
+		// The session is only read when a provider can build a logout URL.
+		const { auth, client, headers } = await setupGenericOAuthSignOut({
+			endSessionEndpoint: "https://idp.example.com/logout",
+		});
+		const context = await auth.$context;
+		const findSession = vi
+			.spyOn(context.internalAdapter, "findSession")
+			.mockRejectedValueOnce(new Error("database unavailable"));
+		let setCookieHeader = "";
+
+		const res = await client.signOut({
+			fetchOptions: {
+				headers,
+				onSuccess(context) {
+					setCookieHeader = context.response.headers.get("set-cookie") || "";
+				},
+			},
+		});
+
+		expect(findSession).toHaveBeenCalledOnce();
+		expect(res.data).toEqual({
+			success: true,
+		});
+		const cookies = parseSetCookieHeader(setCookieHeader);
+		expect(cookies.get("better-auth.session_token")?.value).toBe("");
+		expect(cookies.get("better-auth.session_token")?.["max-age"]).toBe(0);
+	});
+
+	it("should not read the session or accounts when no provider can build a logout URL", async () => {
 		const instance = await getTestInstance();
 		const { headers } = await instance.signInWithTestUser();
 		const context = await instance.auth.$context;
-		vi.spyOn(context.internalAdapter, "findSession").mockRejectedValueOnce(
-			new Error("database unavailable"),
-		);
+		const sessionToken = (
+			await instance.client.getSession({ fetchOptions: { headers } })
+		).data?.session.token;
+		const findSession = vi.spyOn(context.internalAdapter, "findSession");
+		const findAccounts = vi.spyOn(context.internalAdapter, "findAccounts");
 		let setCookieHeader = "";
 
 		const res = await instance.client.signOut({
@@ -49,8 +80,12 @@ describe("sign-out", async () => {
 		expect(res.data).toEqual({
 			success: true,
 		});
+		expect(findSession).not.toHaveBeenCalled();
+		expect(findAccounts).not.toHaveBeenCalled();
+		expect(sessionToken).toBeTruthy();
+		findSession.mockRestore();
+		expect(await context.internalAdapter.findSession(sessionToken!)).toBeNull();
 		const cookies = parseSetCookieHeader(setCookieHeader);
-		expect(cookies.get("better-auth.session_token")?.value).toBe("");
 		expect(cookies.get("better-auth.session_token")?.["max-age"]).toBe(0);
 	});
 

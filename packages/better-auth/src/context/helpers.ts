@@ -241,10 +241,7 @@ export async function resolveRequestContext(
 		);
 	}
 
-	const resolved = Object.create(
-		Object.getPrototypeOf(ctx),
-		Object.getOwnPropertyDescriptors(ctx),
-	) as AuthContext;
+	const resolved: AuthContext = { ...ctx };
 	resolved.baseURL = baseURL;
 	resolved.options = {
 		...ctx.options,

@@ -56,10 +56,7 @@ export const createBetterAuth = <Options extends BetterAuthOptions>(
 			// requests, and (for the no-baseURL case) stops the first request's
 			// host from being memoized onto the shared context, where it would
 			// be reused for every later request's token links.
-			handlerCtx = Object.create(
-				Object.getPrototypeOf(ctx),
-				Object.getOwnPropertyDescriptors(ctx),
-			) as AuthContext;
+			handlerCtx = { ...ctx };
 
 			let trustOptions = ctx.options;
 			if (!ctx.options.baseURL) {

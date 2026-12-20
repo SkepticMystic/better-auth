@@ -1,4 +1,4 @@
-import type { GenericEndpointContext } from "@better-auth/core";
+import type { GenericEndpointContext, SecretConfig } from "@better-auth/core";
 import { BetterAuthError } from "@better-auth/core/error";
 import type { JWTPayload } from "jose";
 import { importJWK, SignJWT } from "jose";
@@ -224,21 +224,99 @@ export async function resolveSigningKey(
 		}
 		key = await createJwk(ctx, options);
 	}
-	const privateKeyEncryptionEnabled =
-		!options?.jwks?.disablePrivateKeyEncryption;
-	const privateWebKey = privateKeyEncryptionEnabled
+	const alg = getKeyAlg(key, options);
+	const privateKey = await importPrivateKey(
+		ctx.context.secretConfig,
+		key.privateKey,
+		alg,
+		!options?.jwks?.disablePrivateKeyEncryption,
+	);
+	return { alg, kid: key.id, privateKey };
+}
+
+const MAX_CACHED_PRIVATE_KEYS = 16;
+
+/**
+ * Imported private keys by stored `privateKey` text, in least-recently-used
+ * order. The key row is still read on every sign, so key selection, rotation
+ * and deletion are unchanged; only the decrypt and import of a row already seen
+ * with an equal secret is reused. Holds promises so concurrent calls share one
+ * import.
+ */
+const privateKeys = new Map<
+	string,
+	{ secret: string | SecretConfig; key: Promise<CryptoKey | Uint8Array> }
+>();
+
+function importPrivateKey(
+	secret: string | SecretConfig,
+	storedKey: string,
+	alg: string,
+	encrypted: boolean,
+) {
+	const cacheKey = `${alg}:${encrypted}:${storedKey}`;
+	const cached = privateKeys.get(cacheKey);
+	if (cached && isSameSecret(cached.secret, secret)) {
+		privateKeys.delete(cacheKey);
+		privateKeys.set(cacheKey, cached);
+		return cached.key;
+	}
+	const key = decryptAndImportPrivateKey(secret, storedKey, alg, encrypted);
+	privateKeys.set(cacheKey, { secret, key });
+	if (privateKeys.size > MAX_CACHED_PRIVATE_KEYS) {
+		privateKeys.delete(privateKeys.keys().next().value!);
+	}
+	key.catch(() => {
+		if (privateKeys.get(cacheKey)?.key === key) {
+			privateKeys.delete(cacheKey);
+		}
+	});
+	return key;
+}
+
+/**
+ * Compares secret configs by value, so an app that builds a new auth instance
+ * per request (and with it a new `SecretConfig`) still reuses imported keys.
+ */
+function isSameSecret(a: string | SecretConfig, b: string | SecretConfig) {
+	if (a === b) {
+		return true;
+	}
+	if (typeof a === "string" || typeof b === "string") {
+		return false;
+	}
+	if (
+		a.currentVersion !== b.currentVersion ||
+		a.legacySecret !== b.legacySecret ||
+		a.keys.size !== b.keys.size
+	) {
+		return false;
+	}
+	for (const [version, value] of a.keys) {
+		if (b.keys.get(version) !== value) {
+			return false;
+		}
+	}
+	return true;
+}
+
+async function decryptAndImportPrivateKey(
+	secret: string | SecretConfig,
+	storedKey: string,
+	alg: string,
+	encrypted: boolean,
+) {
+	const privateWebKey = encrypted
 		? await symmetricDecrypt({
-				key: ctx.context.secretConfig,
-				data: JSON.parse(key.privateKey),
+				key: secret,
+				data: JSON.parse(storedKey),
 			}).catch(() => {
 				throw new BetterAuthError(
 					"Failed to decrypt private key. Make sure the secret currently in use is the same as the one used to encrypt the private key. If you are using a different secret, either clean up your JWKS or disable private key encryption.",
 				);
 			})
-		: key.privateKey;
-	const alg = getKeyAlg(key, options);
-	const privateKey = await importJWK(JSON.parse(privateWebKey), alg);
-	return { alg, kid: key.id, privateKey };
+		: storedKey;
+	return importJWK(JSON.parse(privateWebKey), alg);
 }
 
 export async function signJWT(

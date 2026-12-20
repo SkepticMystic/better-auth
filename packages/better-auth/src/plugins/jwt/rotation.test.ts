@@ -1,3 +1,4 @@
+import { decodeProtectedHeader } from "jose";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getTestInstance } from "../../test-utils/test-instance";
 import { jwt } from ".";
@@ -103,5 +104,86 @@ describe("jwt rotation", async () => {
 		expect(jwksAfterGrace.keys[0]?.kid).toBe(storage[1]!.id);
 
 		vi.useRealTimers();
+	});
+});
+
+describe("jwt signing key reuse", async () => {
+	const storage: Jwk[] = [];
+	const plugin = jwt({
+		adapter: {
+			getJwks: async () => storage,
+			createJwk: async (data) => {
+				const key = { ...data, id: crypto.randomUUID() };
+				storage.push(key);
+				return key;
+			},
+		},
+	});
+	const { auth } = await getTestInstance({ plugins: [plugin] });
+	const sign = async (instance: typeof auth) => {
+		const { token } = await instance.api.signJWT({
+			body: { payload: { sub: "user1" } },
+		});
+		return decodeProtectedHeader(token).kid;
+	};
+
+	it("does not reuse a key imported under another secret", async () => {
+		const kid = await sign(auth);
+		expect(await sign(auth)).toBe(kid);
+
+		const { auth: otherSecret } = await getTestInstance({
+			secret: "another-secret-another-secret-0123456789",
+			plugins: [plugin],
+		});
+		await expect(
+			otherSecret.api.signJWT({ body: { payload: { sub: "user1" } } }),
+		).rejects.toThrow("Failed to decrypt private key");
+	});
+
+	it("stops signing with a key once it is removed", async () => {
+		const kid = await sign(auth);
+		storage.length = 0;
+		const next = await sign(auth);
+		expect(next).not.toBe(kid);
+		expect(storage.map((key) => key.id)).toEqual([next]);
+	});
+});
+
+describe("jwt signing key reuse with versioned secrets", async () => {
+	const storage: Jwk[] = [];
+	const plugin = jwt({
+		adapter: {
+			getJwks: async () => storage,
+			createJwk: async (data) => {
+				const key = { ...data, id: crypto.randomUUID() };
+				storage.push(key);
+				return key;
+			},
+		},
+	});
+	const instance = (value: string) =>
+		getTestInstance({ secrets: [{ version: 1, value }], plugins: [plugin] });
+	const value = "versioned-secret-versioned-secret-0123456789";
+	const sign = async ({ auth }: Awaited<ReturnType<typeof instance>>) => {
+		const { token } = await auth.api.signJWT({
+			body: { payload: { sub: "user1" } },
+		});
+		return decodeProtectedHeader(token).kid;
+	};
+
+	it("reuses the key in a new instance with the same secrets", async () => {
+		const kid = await sign(await instance(value));
+		// A new instance has its own secret config object with equal values.
+		const second = await instance(value);
+		const importKey = vi.spyOn(crypto.subtle, "importKey");
+		expect(await sign(second)).toBe(kid);
+		expect(importKey).not.toHaveBeenCalled();
+		importKey.mockRestore();
+	});
+
+	it("does not reuse the key under other secrets", async () => {
+		await sign(await instance(value));
+		const other = await instance(`${value}-other`);
+		await expect(sign(other)).rejects.toThrow("Failed to decrypt private key");
 	});
 });

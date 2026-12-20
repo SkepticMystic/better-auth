@@ -4,7 +4,7 @@ import type {
 } from "@better-auth/core";
 import type { SocialProviderList } from "@better-auth/core/social-providers";
 import type { BetterFetchResponse } from "@better-fetch/fetch";
-import type { Endpoint, InputContext, StandardSchemaV1 } from "better-call";
+import type { InputContext, StandardSchemaV1 } from "better-call";
 import type {
 	HasRequiredKeys,
 	IsAny,
@@ -203,9 +203,30 @@ export type InferCtx<
 
 export type MergeRoutes<T> = UnionToIntersection<T>;
 
+/**
+ * The parts of a better-call endpoint that {@link InferRoute} reads: the call
+ * signature (for the input context and result), `path`, and
+ * `options.metadata` / `options.error`.
+ *
+ * Testing routes against this shape instead of better-call's generic
+ * `Endpoint` type spares the checker a structural comparison of every
+ * endpoint's options against the full `EndpointOptions` union. `path` and
+ * `options.method` are required on purpose: an all-optional (weak) shape
+ * would match any value and silently change which routes are inferred.
+ */
+interface EndpointShape {
+	(context: never): Promise<unknown>;
+	path: string;
+	options: {
+		method: unknown;
+		metadata?: unknown;
+		error?: unknown;
+	};
+}
+
 export type InferRoute<API, COpts extends BetterAuthClientOptions> =
 	API extends Record<string, infer T>
-		? T extends Endpoint
+		? T extends EndpointShape
 			? T["options"]["metadata"] extends
 					| {
 							isAction: false;

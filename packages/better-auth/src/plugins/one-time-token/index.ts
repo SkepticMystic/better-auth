@@ -222,7 +222,8 @@ export const oneTimeToken = (options?: OneTimeTokenOptions | undefined) => {
 		hooks: {
 			after: [
 				{
-					matcher: () => true,
+					matcher: (context) =>
+						!!opts?.setOttHeaderOnNewSession && !!context.context.newSession,
 					handler: createAuthMiddleware(async (ctx) => {
 						if (ctx.context.newSession) {
 							if (!opts?.setOttHeaderOnNewSession) {

@@ -344,7 +344,13 @@ export const jwt = <O extends JwtOptions>(options?: O) => {
 			after: [
 				{
 					matcher(context) {
-						return context.path === "/get-session";
+						const session =
+							context.context.session || context.context.newSession;
+						return (
+							context.path === "/get-session" &&
+							!options?.disableSettingJwtHeader &&
+							!!session?.session
+						);
 					},
 					handler: createAuthMiddleware(async (ctx) => {
 						if (options?.disableSettingJwtHeader) {

@@ -118,8 +118,9 @@ export const bearer = (options?: BearerOptions | undefined) => {
 			],
 			after: [
 				{
+					// Only a response that sets cookies can carry a session token.
 					matcher(context) {
-						return true;
+						return context.context.responseHeaders?.has("set-cookie") ?? false;
 					},
 					handler: createAuthMiddleware(async (ctx) => {
 						const setCookie = ctx.context.responseHeaders?.get("set-cookie");

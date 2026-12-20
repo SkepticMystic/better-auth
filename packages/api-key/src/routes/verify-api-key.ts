@@ -198,22 +198,9 @@ async function claimUsageInDatabase({
 		row = await consumeRemaining(ctx, apiKey);
 	}
 
-	row = await consumeRateLimit(ctx, row, opts);
-
-	// A final `updatedAt` stamp returns the fully consolidated row, reflecting
-	// every guarded counter write applied above.
-	const finalRow = await ctx.context.adapter.update<ApiKey>({
-		model: API_KEY_TABLE_NAME,
-		where: [{ field: "id", value: row.id }],
-		update: { updatedAt: new Date() },
-	});
-
-	// A null result means the row was deleted concurrently (for example the key
-	// was revoked). Do not fall back to the in-memory row and re-cache a key
-	// whose authoritative record is gone.
-	if (!finalRow) {
-		throw APIError.from("UNAUTHORIZED", ERROR_CODES.INVALID_API_KEY);
-	}
+	// The rate-limit write also stamps `updatedAt`, so it returns the fully
+	// consolidated row, reflecting every guarded counter write applied above.
+	const finalRow = await consumeRateLimit(ctx, row, opts);
 
 	if (opts.storage === "secondary-storage" && opts.fallbackToDatabase) {
 		await setApiKey(ctx, finalRow, opts);
@@ -279,8 +266,10 @@ async function consumeRemaining(
  * `requestCount` only while it is below the max (compare-and-swap), so a burst
  * of concurrent verifications can never exceed the limit. Window resets and the
  * first request in a window are guarded conditional sets; a request that loses
- * every guard within an active window is rejected. Returns the updated row, or
- * the unchanged row when rate limiting does not apply.
+ * every guard within an active window is rejected. Every path makes one write
+ * that also stamps `updatedAt`, and returns the updated row. Throws when the
+ * row no longer exists (for example the key was revoked), so a key whose
+ * authoritative record is gone is never re-cached.
  */
 async function consumeRateLimit(
 	ctx: GenericEndpointContext,
@@ -288,6 +277,7 @@ async function consumeRateLimit(
 	opts: PredefinedApiKeyOptions,
 ): Promise<ApiKey> {
 	const decision = evaluateRateLimit(apiKey, opts);
+	const updatedAt = new Date();
 
 	if (decision.type === "deny") {
 		throw new APIError("TOO_MANY_REQUESTS", {
@@ -298,15 +288,18 @@ async function consumeRateLimit(
 	}
 
 	if (decision.type === "skip") {
-		if (decision.lastRequest === null) {
-			return apiKey;
-		}
 		const updated = await ctx.context.adapter.update<ApiKey>({
 			model: API_KEY_TABLE_NAME,
 			where: [{ field: "id", value: apiKey.id }],
-			update: { lastRequest: decision.lastRequest },
+			update:
+				decision.lastRequest === null
+					? { updatedAt }
+					: { lastRequest: decision.lastRequest, updatedAt },
 		});
-		return updated ?? apiKey;
+		if (!updated) {
+			throw APIError.from("UNAUTHORIZED", ERROR_CODES.INVALID_API_KEY);
+		}
+		return updated;
 	}
 
 	if (decision.type === "increment") {
@@ -326,7 +319,7 @@ async function consumeRateLimit(
 				},
 			],
 			increment: { requestCount: 1 },
-			set: { lastRequest: decision.now },
+			set: { lastRequest: decision.now, updatedAt },
 		});
 		if (incremented) {
 			return incremented;
@@ -358,7 +351,7 @@ async function consumeRateLimit(
 		model: API_KEY_TABLE_NAME,
 		where: [{ field: "id", value: apiKey.id }, windowGuard],
 		increment: {},
-		set: { requestCount: 1, lastRequest: decision.now },
+		set: { requestCount: 1, lastRequest: decision.now, updatedAt },
 	});
 	if (started) {
 		return started;

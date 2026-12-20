@@ -5034,6 +5034,27 @@ describe("verify should not write back stale state", async () => {
 			});
 			expect(stored.enabled).toBe(false);
 		});
+
+		it("should reject a key deleted during verification", async () => {
+			const { headers, user } = await signInWithTestUser();
+			// Without rate limiting, the usage write is a plain update.
+			const created = await auth.api.createApiKey({
+				body: { userId: user.id, rateLimitEnabled: false },
+			});
+
+			onValidate = async () => {
+				await auth.api.deleteApiKey({
+					body: { keyId: created.id },
+					headers,
+				});
+			};
+
+			const result = await auth.api.verifyApiKey({
+				body: { key: created.key },
+			});
+			expect(result.valid).toBe(false);
+			expect(result.error?.code).toBe("INVALID_API_KEY");
+		});
 	});
 
 	describe("secondary storage", async () => {
@@ -5591,5 +5612,44 @@ describe("api key custom storage errors", async () => {
 		expect(output).toContain("LOADING Redis is loading");
 		expect(output).toContain("name: 'get'");
 		expect(output).not.toContain(created!.key);
+	});
+});
+
+describe("verifyApiKey usage write", async () => {
+	const { auth, signInWithTestUser } = await getTestInstance({
+		plugins: [apiKey()],
+	});
+	const { user } = await signInWithTestUser();
+	const context = await auth.$context;
+
+	afterEach(() => {
+		vi.useRealTimers();
+	});
+
+	it.each([
+		["a rate-limited key", {}, 1],
+		["a key without rate limiting", { rateLimitEnabled: false }, 1],
+		["a key with a quota", { remaining: 5, rateLimitEnabled: false }, 2],
+	])("stamps updatedAt in the usage write for %s", async (_, body, writes) => {
+		const created = await auth.api.createApiKey({
+			body: { userId: user.id, ...body },
+		});
+		const update = vi.spyOn(context.adapter, "update");
+		const incrementOne = vi.spyOn(context.adapter, "incrementOne");
+		vi.useFakeTimers({ toFake: ["Date"] });
+		vi.setSystemTime(new Date(created.createdAt).getTime() + 60_000);
+
+		const result = await auth.api.verifyApiKey({ body: { key: created.key } });
+
+		expect(result.valid).toBe(true);
+		expect(update.mock.calls.length + incrementOne.mock.calls.length).toBe(
+			writes,
+		);
+		const stored = await context.adapter.findOne<ApiKey>({
+			model: "apikey",
+			where: [{ field: "id", value: created.id }],
+		});
+		expect(new Date(stored!.updatedAt).getTime()).toBe(Date.now());
+		expect(result.key?.updatedAt).toEqual(stored!.updatedAt);
 	});
 });

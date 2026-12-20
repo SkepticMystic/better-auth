@@ -59,6 +59,34 @@ function deriveEncryptionSecret(secret: string, salt: string): Uint8Array {
 	);
 }
 
+type DerivedKey = { key: Uint8Array; kid: string };
+
+/**
+ * The derived key and its JWK thumbprint (the `kid`) depend only on the secret
+ * and the salt, so each pair is computed once instead of on every cookie read
+ * and write. A process holds few secrets, but these helpers are exported, so
+ * the cache keeps at most {@link MAX_DERIVED_KEYS} pairs.
+ */
+const derivedKeys = new Map<string, Promise<DerivedKey>>();
+const MAX_DERIVED_KEYS = 32;
+
+function getDerivedKey(secret: string, salt: string): Promise<DerivedKey> {
+	// The salt's length keeps the keys of different (salt, secret) pairs apart.
+	const cacheKey = `${salt.length}:${salt}${secret}`;
+	let derived = derivedKeys.get(cacheKey);
+	if (!derived) {
+		if (derivedKeys.size >= MAX_DERIVED_KEYS) derivedKeys.clear();
+		const key = deriveEncryptionSecret(secret, salt);
+		derived = calculateJwkThumbprint(
+			{ kty: "oct", k: base64url.encode(key) },
+			"sha256",
+		).then((kid) => ({ key, kid }));
+		derivedKeys.set(cacheKey, derived);
+		derived.catch(() => derivedKeys.delete(cacheKey));
+	}
+	return derived;
+}
+
 function getCurrentSecret(secret: string | SecretConfig): string {
 	if (typeof secret === "string") return secret;
 	const value = secret.keys.get(secret.currentVersion);
@@ -94,15 +122,13 @@ export async function symmetricEncodeJWT<T extends Record<string, any>>(
 	expiresIn: number = 3600,
 ): Promise<string> {
 	const currentSecret = getCurrentSecret(secret);
-	const encryptionSecret = deriveEncryptionSecret(currentSecret, salt);
-
-	const thumbprint = await calculateJwkThumbprint(
-		{ kty: "oct", k: base64url.encode(encryptionSecret) },
-		"sha256",
+	const { key: encryptionSecret, kid } = await getDerivedKey(
+		currentSecret,
+		salt,
 	);
 
 	return await new EncryptJWT(payload)
-		.setProtectedHeader({ alg, enc, kid: thumbprint })
+		.setProtectedHeader({ alg, enc, kid })
 		.setIssuedAt()
 		.setExpirationTime(now() + expiresIn)
 		.setJti(crypto.randomUUID())
@@ -138,22 +164,18 @@ export async function symmetricDecodeJWT<T = any>(
 				const kid = protectedHeader.kid;
 				if (kid !== undefined) {
 					for (const s of secrets) {
-						const encryptionSecret = deriveEncryptionSecret(s.value, salt);
-						const thumbprint = await calculateJwkThumbprint(
-							{ kty: "oct", k: base64url.encode(encryptionSecret) },
-							"sha256",
-						);
-						if (kid === thumbprint) return encryptionSecret;
+						const derived = await getDerivedKey(s.value, salt);
+						if (kid === derived.kid) return derived.key;
 					}
 					throw new Error("no matching decryption secret");
 				}
 				// kid is undefined — single secret: use it directly
 				if (secrets.length === 1) {
-					return deriveEncryptionSecret(secrets[0]!.value, salt);
+					return (await getDerivedKey(secrets[0]!.value, salt)).key;
 				}
 				// kid is undefined with multiple secrets: cannot determine
 				// which key to use. Try the current (first) secret.
-				return deriveEncryptionSecret(secrets[0]!.value, salt);
+				return (await getDerivedKey(secrets[0]!.value, salt)).key;
 			},
 			jwtDecryptOpts,
 		);
@@ -169,12 +191,8 @@ export async function symmetricDecodeJWT<T = any>(
 		for (let i = 1; i < secrets.length; i++) {
 			try {
 				const s = secrets[i]!;
-				const encryptionSecret = deriveEncryptionSecret(s.value, salt);
-				const { payload } = await jwtDecrypt(
-					token,
-					encryptionSecret,
-					jwtDecryptOpts,
-				);
+				const { key } = await getDerivedKey(s.value, salt);
+				const { payload } = await jwtDecrypt(token, key, jwtDecryptOpts);
 				return payload as T;
 			} catch {
 				continue;
